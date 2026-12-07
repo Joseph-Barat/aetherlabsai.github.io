@@ -1,29 +1,29 @@
 <!DOCTYPE html>
 <!-- This site was created in Webflow. https://webflow.com -->
-<!-- Last Published: Sat Nov 21 2026 21:18:39 GMT+0000 (Coordinated Universal Time) -->
+<!-- Last Published: Mon Dec 07 2026 09:58:48 GMT+0000 (Coordinated Universal Time) -->
 <html data-wf-domain="aetherlabsai.webflow.io" data-wf-page="6a6cb4e31795961c857ef022" data-wf-site="6a6cb4e31795961c857ef02c" data-wf-status="1" lang="en">
     <head>
         <meta charset="utf-8"/>
-        <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/>
         <meta name="robots" content="noindex"/>
-        <title>AetherLabs - One company for all AI operations. Agents for every workflow, working 24/7</title>
-        <meta content="Time, efficiency, growth, and scalability — in the blink of AI. We provide modern AI solutions for modern business." name="description"/>
-        <meta content="AetherLabs - One company for all AI operations. Agents for every workflow, working 24/7" property="og:title"/>
-        <meta content="Time, efficiency, growth, and scalability — in the blink of AI. We provide modern AI solutions for modern business." property="og:description"/>
+        <link href="https://cdn.prod.website-files.com" rel="preconnect" crossorigin="anonymous"/>
+        <title>AetherLabs - Ai Voice Agent Solutions</title>
+        <meta content="AI Voice Agent Solutions For Modern Businesses" name="description"/>
+        <meta content="AetherLabs - Ai Voice Agent Solutions" property="og:title"/>
+        <meta content="AI Voice Agent Solutions For Modern Businesses" property="og:description"/>
         <meta content="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6a6df6e8ffc6750baeb45f9b_n%20the%20link.jpg" property="og:image"/>
-        <meta content="AetherLabs - One company for all AI operations. Agents for every workflow, working 24/7" name="twitter:title"/>
-        <meta content="Time, efficiency, growth, and scalability — in the blink of AI. We provide modern AI solutions for modern business." name="twitter:description"/>
+        <meta content="AetherLabs - Ai Voice Agent Solutions" name="twitter:title"/>
+        <meta content="AI Voice Agent Solutions For Modern Businesses" name="twitter:description"/>
         <meta content="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6a6df6e8ffc6750baeb45f9b_n%20the%20link.jpg" name="twitter:image"/>
         <meta property="og:type" content="website"/>
         <meta content="summary_large_image" name="twitter:card"/>
         <meta content="width=device-width, initial-scale=1" name="viewport"/>
         <meta content="Webflow" name="generator"/>
-        <link href="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/css/aetherlabsai.webflow.shared.e15bd3ef4.css" rel="stylesheet" type="text/css" integrity="sha384-4VvT70VhpBmsNuZnwQWJ+OxXXZXPr0N/swgT5JuPxS7L/QcXwE5PxgRdHxhD3+mp" crossorigin="anonymous"/>
-       
-<!-- ===== Start Shape Grid ===== -->
+        <link href="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/css/aetherlabsai.webflow.shared.1c27b3a9f.css" rel="stylesheet" type="text/css" integrity="sha384-HCezqf9PcJdke6GfsWCEwiyJbcM+FIGgGG0q1JVVLZA3uBRK/VmPhwdTFPeM6Wal" crossorigin="anonymous"/>
+      <!-- ===== Start Shape Grid ===== -->
          <style>
   .skin-home-webgl-sec, .footr-wrapper-webgl { position: relative; isolation: isolate; }
   .sx-grid-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; z-index: -1; pointer-events: none; }
+  .skin-home-webgl-sec, .footr-wrapper-webgl { background: #f5f5f5; }
 </style>
 <!-- ===== end Shape Grid ===== -->
        
@@ -40,13 +40,83 @@
        
 
 
+      
+      <!-- ============================================
+     POPUP: SHOW ONLY ONCE PER SESSION
+     - The popup is shown by a Webflow interaction after 8 seconds.
+     - This script remembers (in sessionStorage) that it was shown.
+     - On refresh, it hides the popup so it doesn't appear again.
+     - A new session (tab/browser closed and reopened) shows it again.
+     ============================================ -->
+<script>
+(function () {
+  // Name of the flag saved in the browser's sessionStorage
+  var KEY = 'popupShown';
+
+  try {
+    if (sessionStorage.getItem(KEY)) {
+      // The user already saw the popup in this session:
+      // force it to stay hidden, overriding the Webflow animation
+      var style = document.createElement('style');
+      style.innerHTML = '.pop-up { display: none !important; }';
+      document.head.appendChild(style);
+    } else {
+      // First visit in this session:
+      // after 8 seconds (same as the Webflow delay), save the flag
+      // so the popup won't show again on refresh
+      setTimeout(function () {
+        sessionStorage.setItem(KEY, 'true');
+      }, 8000);
+    }
+  } catch (e) {
+    // sessionStorage isn't available (e.g. blocked by browser settings):
+    // do nothing and let the popup behave normally
+  }
+})();
+</script>
+<!-- ========== END: POPUP SHOW-ONCE SCRIPT ========== -->
+      
 
 
 
+      <!-- ========== prevent horizantal overflow ========== -->
+      
+      <style>
+  html, body {
+    max-width: 100%;
+    overflow-x: hidden;
+  }
 
+  /* Modern browsers: clip without breaking sticky/scroll behavior */
+  @supports (overflow: clip) {
+    html, body { overflow-x: clip; }
+  }
 
+  /* Clip the main sections too (iOS Safari sometimes ignores body overflow) */
+  .page-wrapper-az,
+  .home-section,
+  .skin-home-webgl-sec,
+  .vide-section,
+  .box-section,
+  .ava-section,
+  .db-section,
+  .process-section,
+  .security-section,
+  .faq-section,
+  .footer-az {
+    max-width: 100%;
+    overflow-x: clip;
+  }
 
-       <style>
+  /* Images can never be wider than their container */
+  img, video { max-width: 100%; }
+</style>
+
+<!-- ========== "Visit Our Social Media" box: white background ========== -->
+<style>
+  .viddy-holder { background-color: #ffffff; }
+</style>
+        <style>
             html.w-mod-js:not(.w-mod-ix3) :is([data-wf-target*='["6a6cb4e31795961c857ef022","21a56c86-54d1-0ab8-5c53-bc61fcc50eb2"]'], [data-wf-target*='["6a6cb4e31795961c857ef022","62bb6908-008c-1c91-92f0-54380215681f"]'], [data-wf-target*='["6a6cb4e31795961c857ef022","038022af-4904-31dc-40e3-8ea2e8a4d36d"]'], [data-wf-target*='["6a6cb4e31795961c857ef022","6c39383d-cedd-294d-3600-8002e8124c33"]'], [data-wf-target*='["6a6cb4e31795961c857ef022","c5bb4465-f521-1273-b901-c4b127174d65"]'], [data-wf-target*='["6a6cb4e31795961c857ef022","e108ce42-b309-0110-c222-21b4d741375c"]'], [data-wf-target*='["6a6cb4e31795961c857ef022","052bf184-2491-e822-ffc2-be14873a7d31"]'], .heading-384, .heading-357, [data-wf-target*='["6a6cb4e31795961c857ef022","a000c3a8-5544-216f-1b43-e7f1b9ed7ef3"]'], [data-wf-target*='["6a6cb4e31795961c857ef022","d0e43166-31fd-0050-028d-9474ef52ffa3"]'], [data-wf-target*='["6a6cb4e31795961c857ef022","48b4d9cd-691f-d506-7eb3-4cc487cc43cd"]'], .heading-384-mo, .blue-load, .loading-image-block-ai, .ai-loading, .ai-process-section .scroll_track, .home-section) {
                 visibility: hidden !important;
             }
@@ -154,12 +224,13 @@
                 }
             }
         </style>
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"AetherLabs","url":"https://aetherlabsai.com/","email":"contact@aetherlabsai.com","sameAs":["https://www.instagram.com/aetherlabsai/"]}</script>
     </head>
     <body class="body-2">
-        <div class="nav-bar-az">
+        <div data-w-id="80174647-bcc2-96bf-ce0c-83a9c76c063c" class="nav-bar-az">
             <div>
                 <a href="/" aria-current="page" class="w-inline-block w--current">
-                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6af8ca3f9a240af399305591_AE-web.svg" loading="lazy" alt="" class="image-71"/>
+                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b09c5723f022f07e7ee04_AE-web-dark.svg" loading="lazy" alt="" class="image-71"/>
                 </a>
             </div>
             <div class="button-gr">
@@ -168,7 +239,7 @@
                         <h6 class="btn-2nd-text">log in</h6>
                     </div>
                 </a>
-                <a href="#" class="w-inline-block">
+                <a href="#" class="w-inline-block" data-cal-link="joseph-barat/call" data-cal-namespace="call">
                     <div data-w-id="77eed035-2c7f-83c0-375b-cd10b187f5c3" class="btn-main">
                         <h6 class="heading-406">Contact Us</h6>
                     </div>
@@ -178,18 +249,21 @@
         <div class="page-wrapper-az">
             <div class="home-section">
                 <div class="skin-home-webgl-sec">
+                    <div class="blue-banner-top">
+                        <h6 class="heading-408-up-blue-banner">Booked appointments on autopilot.</h6>
+                    </div>
                     <div class="main-texts-space">
                         <div class="main-txts-holder">
                             <div data-w-id="258fc2bb-da3c-78a0-2503-a49a14cfd333" class="main-text">
                                 <h1 style="opacity:0" class="heading-407">
-                                    AI <span class="text-span-17">Voice</span>
-                                    Agent Solutions<br/>
+                                    Every <span class="text-span-18">call</span>
+                                    answered.
                                 </h1>
-                                <div data-wf-target="[[[&quot;6a6cb4e31795961c857ef022&quot;,&quot;e431a115-c087-06b6-dd9e-53bfdd7f3b09&quot;],[]]]" data-w-id="e431a115-c087-06b6-dd9e-53bfdd7f3b09" style="-webkit-transform:translate3d(50em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(50em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(50em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(50em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="the-screener"></div>
+                                <div data-wf-target="[[[&quot;6a6cb4e31795961c857ef022&quot;,&quot;e431a115-c087-06b6-dd9e-53bfdd7f3b09&quot;],[]]]" data-w-id="e431a115-c087-06b6-dd9e-53bfdd7f3b09" style="-webkit-transform:translate3d(60em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(60em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(60em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(60em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="the-screener"></div>
                             </div>
                             <div data-w-id="1ed75372-aa3a-621d-f6ad-928324302eb7" class="main-text-2nd-mv">
-                                <h1 style="opacity:0" class="heading-407-main-text-2nd">For Modern Businesses</h1>
-                                <div style="-webkit-transform:translate3d(50em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(50em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(50em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(50em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="the-screener-2nd"></div>
+                                <h1 style="opacity:0" class="heading-407-main-text-2nd">Every lead captured 24/7</h1>
+                                <div style="-webkit-transform:translate3d(60em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(60em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(60em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(60em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="the-screener-2nd"></div>
                             </div>
                         </div>
                         <div class="main-subhead-hldr">
@@ -203,14 +277,31 @@
                         </div>
                     </div>
                     <div class="button-gr-2nd">
-                        <a href="#" class="w-inline-block">
+                        <a href="#ava" class="w-inline-block">
                             <div data-w-id="1de91a26-f22b-fdac-2278-39e1a29730d6" class="btn-3nd-main">
-                                <h6 class="btn-2nd-text">log in</h6>
+                                <h6 class="btn-2nd-text">Hear it</h6>
                             </div>
                         </a>
-                        <a href="#" class="w-inline-block">
+                        <a href="#" class="w-inline-block" data-cal-link="joseph-barat/call" data-cal-namespace="call">
                             <div data-w-id="1de91a26-f22b-fdac-2278-39e1a29730da" class="btn-main">
                                 <h6 class="heading-406">Contact Us</h6>
+                            </div>
+                        </a>
+                    </div>
+                    <div class="bottom-viddy-abs">
+                        <a href="#" class="w-inline-block">
+                            <div class="viddy-holder">
+                                <div class="div-35">
+                                    <div data-poster-url="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c%2F6b15a6abdefe3f3b5a760740_cardboard-export_poster.0000000.jpg" data-video-urls="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c%2F6b15a6abdefe3f3b5a760740_cardboard-export_mp4.mp4,https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c%2F6b15a6abdefe3f3b5a760740_cardboard-export_webm.webm" data-autoplay="true" data-loop="true" data-wf-ignore="true" class="background-video-7 w-background-video w-background-video-atom">
+                                        <video id="0e9bd38b-54cd-de55-4720-ea5d27bd10bb-video" autoplay="" loop="" style="background-image:url(&quot;https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c%2F6b15a6abdefe3f3b5a760740_cardboard-export_poster.0000000.jpg&quot;)" muted="" playsinline="" data-wf-ignore="true" data-object-fit="cover">
+                                            <source src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c%2F6b15a6abdefe3f3b5a760740_cardboard-export_mp4.mp4" data-wf-ignore="true"/>
+                                            <source src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c%2F6b15a6abdefe3f3b5a760740_cardboard-export_webm.webm" data-wf-ignore="true"/>
+                                        </video>
+                                    </div>
+                                </div>
+                                <h6 class="viddy-text">
+                                    Visit Our<br/>Social media
+                                </h6>
                             </div>
                         </a>
                     </div>
@@ -228,7 +319,7 @@
                             <h1 style="opacity:0" class="vid-sec-head-pl-m">
                                 An intelligent voice layer<br/>for modern Businesses
                             </h1>
-                            <div style="-webkit-transform:translate3d(70em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(70em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(70em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(70em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="the-screener-pl"></div>
+                            <div style="-webkit-transform:translate3d(80em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(80em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(80em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(80em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="the-screener-pl"></div>
                         </div>
                         <div data-w-id="1c65190f-0045-553f-127d-0a5880cfc8bf" class="main-text-vid-2nd">
                             <h1 style="opacity:0" class="vid-sec-head-pl-2nd">
@@ -239,7 +330,7 @@
                                     Answer. Qualify. Book.<br/>Convert.
                                 </span>
                             </h1>
-                            <div style="-webkit-transform:translate3d(70em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(70em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(70em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(70em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="the-screener-pl-2nd"></div>
+                            <div style="-webkit-transform:translate3d(85em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-moz-transform:translate3d(85em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);-ms-transform:translate3d(85em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0);transform:translate3d(85em, 0, 0) scale3d(1, 1, 1) rotateX(0) rotateY(0) rotateZ(0) skew(0, 0)" class="the-screener-pl-2nd"></div>
                         </div>
                     </div>
                     <div class="div-4">
@@ -256,7 +347,7 @@
                                     </h6>
                                     <h6 class="heading-408-vid-2-m">Deploy AI voice agents to capture opportunities, reduce missed calls, improve customer experience, and scale efficiently.</h6>
                                 </div>
-                                <a href="#" class="w-inline-block">
+                                <a href="#" class="w-inline-block" data-cal-link="joseph-barat/call" data-cal-namespace="call">
                                     <div data-w-id="84f254f0-0789-7705-6550-98ab23d56f72" class="btn-2nd-main">
                                         <h6 class="btn-2nd-text">Get in touch with AetherLabs</h6>
                                     </div>
@@ -305,7 +396,7 @@
                     </div>
                 </div>
             </div>
-            <div class="ava-section">
+            <section id="ava" class="ava-section">
                 <div class="ava-wrapper">
                     <div class="ava-bx">
                         <div class="t-w-b">
@@ -318,28 +409,18 @@
                                     Pick an industry and press play. This is exactly what<br/>your customers will experience.
                                 </h6>
                             </div>
-                            <a href="#" class="link-block-21 w-inline-block">
+                            <a href="#" class="link-block-21 w-inline-block" data-cal-link="joseph-barat/call" data-cal-namespace="call">
                                 <div data-w-id="172db72e-fa61-4f94-641f-dbcd92e81502" class="btn-3-2nd-main">
                                     <h6 class="btn-2nd-text">Book A quick demo</h6>
                                 </div>
                             </a>
                         </div>
-
-
-
-
-
-
-
-
-
-                            
-<div class="vcs-area">
+                        <div class="vcs-area">
                             <div class="div-27">
                                 <div class="ava-holder">
                                     <div class="circle-holdr">
-                                        <div data-w-id="f2a97630-a74f-1014-e10e-6f64edc65dad" data-audio="call-1.wav" class="this-click-start">
-                                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa029d080420a87d9a912f_yellow-ellipse.svg" loading="lazy" alt="" class="image-63"/>
+                                        <div data-w-id="f2a97630-a74f-1014-e10e-6f64edc65dad" data-audio="kiril.mp3" class="this-click-start">
+                                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling.webp" loading="lazy" sizes="(max-width: 1536px) 100vw, 1536px" srcset="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling-p-500.webp 500w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling-p-800.webp 800w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling-p-1080.webp 1080w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling.webp 1536w" alt="" class="image-63"/>
                                             <div class="strt-stp-bx">
                                                 <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" loading="lazy" alt="" class="image-64"/>
                                                 <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" loading="lazy" alt="" class="image-65"/>
@@ -353,8 +434,8 @@
                                 </div>
                                 <div class="ava-holder">
                                     <div class="circle-holdr">
-                                        <div data-w-id="b65d098a-25eb-93cc-51cd-eb912eea75ee" data-audio="call-2.wav" class="this-click-start">
-                                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa029de55041074ced19f7_lightblue-ellipse.svg" loading="lazy" alt="" class="image-63"/>
+                                        <div data-w-id="b65d098a-25eb-93cc-51cd-eb912eea75ee" data-audio="marble-audio-2.mp3" class="this-click-start">
+                                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble.webp" loading="lazy" sizes="(max-width: 1536px) 100vw, 1536px" srcset="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble-p-500.webp 500w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble-p-800.webp 800w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble-p-1080.webp 1080w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble.webp 1536w" alt="" class="image-63"/>
                                             <div class="strt-stp-bx">
                                                 <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" loading="lazy" alt="" class="image-64"/>
                                                 <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" loading="lazy" alt="" class="image-65"/>
@@ -362,14 +443,29 @@
                                         </div>
                                     </div>
                                     <div class="div-8">
-                                        <h6 class="heading-408-ava-1">Plumbing</h6>
-                                        <h6 class="heading-408-ava-2-s">Answers calls in 30+ languages so no customer is ever missed.</h6>
+                                        <h6 class="heading-408-ava-1">Marble Installation</h6>
+                                        <h6 class="heading-408-ava-2-s">Handles project inquiries, gathers details, and schedules consultations.</h6>
                                     </div>
                                 </div>
                                 <div class="ava-holder">
                                     <div class="circle-holdr">
-                                        <div data-w-id="35f012e2-8da5-baf9-b4ef-412ce221b0e7" data-audio="PASTE-AUDIO-3-URL-HERE" class="this-click-start">
-                                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa029df80d91384808c4d7_red-ellipse.svg" loading="lazy" alt="" class="image-63"/>
+                                        <div data-w-id="35f012e2-8da5-baf9-b4ef-412ce221b0e7" data-audio="sales-ava.mp3" class="this-click-start">
+                                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales.webp" loading="lazy" sizes="(max-width: 1536px) 100vw, 1536px" srcset="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales-p-500.webp 500w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales-p-800.webp 800w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales-p-1080.webp 1080w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales.webp 1536w" alt="" class="image-63"/>
+                                            <div class="strt-stp-bx">
+                                                <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" loading="lazy" alt="" class="image-64"/>
+                                                <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" loading="lazy" alt="" class="image-65"/>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="div-8">
+                                        <h6 class="heading-408-ava-1">Sales</h6>
+                                        <h6 class="heading-408-ava-2-s">Engages customers and turns calls into qualified leads and sales.</h6>
+                                    </div>
+                                </div>
+                                <div class="ava-holder">
+                                    <div class="circle-holdr">
+                                        <div data-w-id="14a269ef-a7da-c1ec-9a62-9e7878c98ca7" data-audio="electrical.mp3" class="this-click-start">
+                                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical.webp" loading="lazy" sizes="(max-width: 1536px) 100vw, 1536px" srcset="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical-p-500.webp 500w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical-p-800.webp 800w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical-p-1080.webp 1080w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical.webp 1536w" alt="" class="image-63"/>
                                             <div class="strt-stp-bx">
                                                 <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" loading="lazy" alt="" class="image-64"/>
                                                 <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" loading="lazy" alt="" class="image-65"/>
@@ -378,44 +474,19 @@
                                     </div>
                                     <div class="div-8">
                                         <h6 class="heading-408-ava-1">Electrical</h6>
-                                        <h6 class="heading-408-ava-2-s">Answers calls in 30+ languages so no customer is ever missed.</h6>
-                                    </div>
-                                </div>
-                                <div class="ava-holder">
-                                    <div class="circle-holdr">
-                                        <div data-w-id="14a269ef-a7da-c1ec-9a62-9e7878c98ca7" data-audio="PASTE-AUDIO-4-URL-HERE" class="this-click-start">
-                                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa029dd9bd5ded2f563088_blue-ellipse.svg" loading="lazy" alt="" class="image-63"/>
-                                            <div class="strt-stp-bx">
-                                                <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" loading="lazy" alt="" class="image-64"/>
-                                                <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" loading="lazy" alt="" class="image-65"/>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    <div class="div-8">
-                                        <h6 class="heading-408-ava-1">marble installation</h6>
-                                        <h6 class="heading-408-ava-2-s">Answers calls in 30+ languages so no customer is ever missed.</h6>
+                                        <h6 class="heading-408-ava-2-s">
+                                            Handles service inquiries, identifies needs, and schedules appointments.<br/>
+                                        </h6>
                                     </div>
                                 </div>
                             </div>
-
-
-
-
-
-
-
-
-
-
-
-
-                        <div data-delay="4000" data-animation="slide" class="slider-5 w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="500" data-infinite="false">
+                            <div data-delay="4000" data-animation="slide" class="slider-5 w-slider" data-autoplay="false" data-easing="ease" data-hide-arrows="false" data-disable-swipe="false" data-autoplay-limit="0" data-nav-spacing="3" data-duration="500" data-infinite="false">
                                 <div class="mask-5 w-slider-mask">
                                     <div class="slide-14 w-slide">
                                         <div class="ava-holder">
                                             <div class="circle-holdr">
-                                                <div data-w-id="939ffb7f-3e1f-15e5-b9ef-8edf354e59d8" data-audio="call-1.wav" class="this-click-start">
-                                                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa029d080420a87d9a912f_yellow-ellipse.svg" loading="lazy" alt="" class="image-63"/>
+                                                <div data-w-id="939ffb7f-3e1f-15e5-b9ef-8edf354e59d8" data-audio="kiril.mp3" class="this-click-start">
+                                                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling.webp" loading="lazy" sizes="(max-width: 1536px) 100vw, 1536px" srcset="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling-p-500.webp 500w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling-p-800.webp 800w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling-p-1080.webp 1080w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b52b92370e49ec681f_orb-mulitling.webp 1536w" alt="" class="image-63"/>
                                                     <div class="strt-stp-bx">
                                                         <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" loading="lazy" alt="" class="image-64"/>
                                                         <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" loading="lazy" alt="" class="image-65"/>
@@ -431,8 +502,8 @@
                                     <div class="slide-15 w-slide">
                                         <div class="ava-holder">
                                             <div class="circle-holdr">
-                                                <div data-w-id="939ffb7f-3e1f-15e5-b9ef-8edf354e59e7" data-audio="call-2.wav" class="this-click-start">
-                                                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa029de55041074ced19f7_lightblue-ellipse.svg" loading="lazy" alt="" class="image-63"/>
+                                                <div data-w-id="939ffb7f-3e1f-15e5-b9ef-8edf354e59e7" data-audio="marble-audio-2.mp3" class="this-click-start">
+                                                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble.webp" loading="lazy" sizes="(max-width: 1536px) 100vw, 1536px" srcset="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble-p-500.webp 500w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble-p-800.webp 800w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble-p-1080.webp 1080w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b57187a6a92bb22634_orb-marble.webp 1536w" alt="" class="image-63"/>
                                                     <div class="strt-stp-bx">
                                                         <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" loading="lazy" alt="" class="image-64"/>
                                                         <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" loading="lazy" alt="" class="image-65"/>
@@ -450,8 +521,8 @@
                                     <div class="w-slide">
                                         <div class="ava-holder">
                                             <div class="circle-holdr">
-                                                <div data-w-id="1505383c-cdef-e322-2cfc-1fc7d3efa3be" data-audio="PASTE-AUDIO-3-URL-HERE" class="this-click-start">
-                                                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa029df80d91384808c4d7_red-ellipse.svg" loading="lazy" alt="" class="image-63"/>
+                                                <div data-w-id="1505383c-cdef-e322-2cfc-1fc7d3efa3be" data-audio="sales-ava.mp3" class="this-click-start">
+                                                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales.webp" loading="lazy" sizes="(max-width: 1536px) 100vw, 1536px" srcset="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales-p-500.webp 500w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales-p-800.webp 800w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales-p-1080.webp 1080w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27e_orb-sales.webp 1536w" alt="" class="image-63"/>
                                                     <div class="strt-stp-bx">
                                                         <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" loading="lazy" alt="" class="image-64"/>
                                                         <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" loading="lazy" alt="" class="image-65"/>
@@ -469,8 +540,8 @@
                                     <div class="w-slide">
                                         <div class="ava-holder">
                                             <div class="circle-holdr">
-                                                <div data-w-id="b60f9496-b902-9b8d-bcd9-52cf9adc0605" data-audio="PASTE-AUDIO-4-URL-HERE" class="this-click-start">
-                                                    <img loading="lazy" src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa029dd9bd5ded2f563088_blue-ellipse.svg" alt="" class="image-63"/>
+                                                <div data-w-id="b60f9496-b902-9b8d-bcd9-52cf9adc0605" data-audio="electrical.mp3" class="this-click-start">
+                                                    <img sizes="(max-width: 1536px) 100vw, 1536px" srcset="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical-p-500.webp 500w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical-p-800.webp 800w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical-p-1080.webp 1080w, https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical.webp 1536w" alt="" src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b17b4bc29a60cea38c27b_orb-electrical.webp" loading="lazy" class="image-63"/>
                                                     <div class="strt-stp-bx">
                                                         <img loading="lazy" src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc7a48aedd6feb49ac_start-button%20the%20V.svg" alt="" class="image-64"/>
                                                         <img loading="lazy" src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa1ebc14922b29efb3f5bd_the-stop-button-_%20_.svg" alt="" class="image-65"/>
@@ -497,23 +568,7 @@
                         </div>
                     </div>
                 </div>
-            </div>
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-            
+            </section>
             <div class="db-section">
                 <div class="db-wrapper">
                     <div class="contnt-holdr">
@@ -541,7 +596,7 @@
                                     <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6afa265d8356dbcc11cf3ede_track-icon.svg" loading="lazy" alt="" class="image-68"/>
                                 </div>
                                 <div class="ftr-txts">
-                                    <h6 class="heading-408-db-1">track Lead &amp; appointment</h6>
+                                    <h6 class="heading-408-db-1">track Lead &amp;appointment</h6>
                                     <h6 class="heading-408-db-2">Track every lead captured and appointment booked by your AI agent, giving you a clear overview of customer activity and conversion opportunities.</h6>
                                 </div>
                             </div>
@@ -673,7 +728,10 @@
                                 </div>
                                 <div>
                                     <h6 class="heading-408-faq-2-s">
-                                        What makes us different is <span class="text-span-15">voice quality</span>, <span class="text-span-14">security</span>, and <span class="text-span-13">transparency</span>. Our agent has a natural, human-sounding voice. Your calls and customer data stay secure and private. And your dashboard shows every call with audio, transcript, and summary.
+                                        What makes us different is<span class="text-span-15">voice quality</span>
+                                        , <span class="text-span-14">security</span>
+                                        , and <span class="text-span-13">transparency</span>
+                                        . Our agent has a natural, human-sounding voice. Your calls and customer data stay secure and private. And your dashboard shows every call with audio, transcript, and summary.
                                     </h6>
                                 </div>
                             </div>
@@ -726,7 +784,7 @@
                     <div class="footr-holdr">
                         <div class="ftr-head">
                             <div class="head-bx">
-                                <h1 class="prcs-sec-head">
+                                <h1 class="prcs-sec-head-ftr">
                                     Your first AI Systems,<br/>live in weeks.
                                 </h1>
                                 <h1 class="prcs-sec-head-m-f">
@@ -744,7 +802,7 @@
                                             <h6 class="btn-2nd-text">log in</h6>
                                         </div>
                                     </a>
-                                    <a href="#" class="w-inline-block">
+                                    <a href="#" class="w-inline-block" data-cal-link="joseph-barat/call" data-cal-namespace="call">
                                         <div data-w-id="b3e5c933-07b4-65c5-b167-871d3372d382" class="btn-main">
                                             <h6 class="heading-406">Contact Us</h6>
                                         </div>
@@ -754,7 +812,7 @@
                         </div>
                         <div class="footr-links-holdr">
                             <div class="ftr-img">
-                                <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6af9ba809a240af3994c6a05_grouped-AE.svg" loading="lazy" alt=""/>
+                                <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b0b0c724c0c165a9dec4531_grouped-AE-dark-A.svg" loading="lazy" alt=""/>
                             </div>
                             <div class="div-29">
                                 <div class="ftr-links">
@@ -767,7 +825,7 @@
                                 </div>
                                 <div class="links-hldr">
                                     <h6 class="heading-408-ftr-links">Socials</h6>
-                                    <a href="#" class="w-inline-block">
+                                    <a href="https://www.instagram.com/aetherlabsai/" target="_blank" rel="noopener" class="w-inline-block">
                                         <h6 data-w-id="9556c48c-936c-b3ef-bd11-ce9132e559fc" class="heading-408-ftr-links-rl">Instagram</h6>
                                     </a>
                                     <a href="#" class="w-inline-block">
@@ -788,7 +846,7 @@
                                         </a>
                                     </div>
                                     <div class="links-hldr">
-                                        <h6 class="heading-408-ftr-links">Trust &amp; security</h6>
+                                        <h6 class="heading-408-ftr-links">Trust &amp;security</h6>
                                         <a href="security.html" class="w-inline-block">
                                             <h6 data-w-id="a42feb75-4470-a27f-3f03-f8b25a2bae36" class="heading-408-ftr-links-rl">Security</h6>
                                         </a>
@@ -796,7 +854,7 @@
                                             <h6 data-w-id="594a6bee-4c85-6e0f-c5cd-d3c145e4989f" class="heading-408-ftr-links-rl">Data processing agreement</h6>
                                         </a>
                                         <a href="acrp.html" class="w-inline-block">
-                                            <h6 data-w-id="a42feb75-4470-a27f-3f03-f8b25a2bae3c" class="heading-408-ftr-links-rl">AI &amp; Recording Policy</h6>
+                                            <h6 data-w-id="a42feb75-4470-a27f-3f03-f8b25a2bae3c" class="heading-408-ftr-links-rl">AI &amp;Recording Policy</h6>
                                         </a>
                                     </div>
                                 </div>
@@ -819,12 +877,34 @@
             <div class="div-block-84"></div>
             <div class="div-block-84"></div>
         </div>
+        <div data-w-id="51706d9c-7a6c-dcf8-3efe-676c1dfb6ba4" style="opacity:0;display:none" class="pop-up">
+            <div class="div-32">
+                <div data-w-id="431fd042-aed7-81a2-10cb-856f39f62a8a" class="close-button">
+                    <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6b06dc002a50d98960f2ea16_the%20close%20x.svg" loading="lazy" alt=""/>
+                </div>
+                <div>
+                    <div class="div-33">
+                        <div class="div-34">
+                            <img src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/6af8ca3f9a240af399305591_AE-web.svg" loading="lazy" alt=""/>
+                        </div>
+                        <h1 class="heading-pop-upy">
+                            See A quick demo, that<br/>is built around your business
+                        </h1>
+                        <a href="#" class="w-inline-block" data-cal-link="joseph-barat/call" data-cal-namespace="call">
+                            <div data-w-id="f132290f-5c22-c8c6-51f6-c78e01ca8db6" class="btn-main">
+                                <h6 class="heading-406">Contact Us</h6>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
         <script src="https://d3e54v103j8qbb.cloudfront.net/js/jquery-3.5.1.min.dc5e7f18c8.js?site=6a6cb4e31795961c857ef02c" type="text/javascript" integrity="sha256-9/aliU8dGd2tb6OSsuzixeV4y/faTqgFtohetphbbj0=" crossorigin="anonymous"></script>
         <script src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/js/webflow.schunk.7b3cac08644daa01.js" type="text/javascript" integrity="sha384-G/fRHSuZMFIV6vTYNfUGSc811vaosdSbBXT4pOsziW8dwJjRhATJb1qwk7WULjg+" crossorigin="anonymous"></script>
         <script src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/js/webflow.schunk.3e42f0713fb72798.js" type="text/javascript" integrity="sha384-BMzz42v8Orkonvd2ZUs3XRtiMoWljIaNUlLCW2X9MowSAD5OQCg80z6Mr58XnGX0" crossorigin="anonymous"></script>
-        <script src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/js/webflow.schunk.41b8102c76ff8113.js" type="text/javascript" integrity="sha384-aSRbuuYhujnThcBkZLymsWyglZrG0S/HdFhKOCk99HnP5z81OPQVjIsk3WQfgSW7" crossorigin="anonymous"></script>
+        <script src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/js/webflow.schunk.14acbffdb06e9d59.js" type="text/javascript" integrity="sha384-6xtxYvT6Rth6wUqLDHCUsTQCwoxUKEnaNyzzqVnD7AVgH71sAcN30FWfrvfjhELd" crossorigin="anonymous"></script>
         <script src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/js/webflow.schunk.51138ffe352cd33a.js" type="text/javascript" integrity="sha384-rh+YcoUcn1tkrDeAyYQmYzLJlrRVHxWGF0OUTJwy7eGijmIONJ9VpOlU6U4qutV2" crossorigin="anonymous"></script>
-        <script src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/js/webflow.ce9fe1df.dc18497d039727dc.js" type="text/javascript" integrity="sha384-49bydxpAlyGUhVZViOfqSWqp2vVXccd0OoocRjX6EDjLxxzKN+WQTFD9mCrejSWR" crossorigin="anonymous"></script>
+        <script src="https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/js/webflow.229d321d.e35bab0f9bc80e4a.js" type="text/javascript" integrity="sha384-gEcgcDl9bVvAEYY+2aFT1ehCXQtpG0rk/2GLSQcXCG7Kw5yXRBSjKuHbw9+J+uTx" crossorigin="anonymous"></script>
         <script src="https://cdn.prod.website-files.com/gsap/3.15.0/gsap.min.js" type="text/javascript"></script>
         <script src="https://cdn.prod.website-files.com/gsap/3.15.0/SplitText.min.js" type="text/javascript"></script>
         <script src="https://cdn.prod.website-files.com/gsap/3.15.0/ScrollTrigger.min.js" type="text/javascript"></script>
@@ -926,7 +1006,11 @@
                     blockTop.addClass("active");
                 }
             });
-        <!-- ===== Shape Grid ===== -->
+        </script>
+<!-- ===== Shape Grid ===== -->
+
+
+          <script>  
 
 
 (function () {
@@ -934,7 +1018,7 @@
   { sel: '.skin-home-webgl-sec', hover: true },
   { sel: '.footr-wrapper-webgl', hover: false }
 ];
-  var ENTER_DELAY = 1000; // ms before the entrance swipe plays
+  var ENTER_DELAY = 500; // ms before the entrance swipe plays
   var CFG = { cell: 6, base: 0.10, empty: 0.14, shift: 60, ease: 0.08, swipe: 0.30, enterDur: 1800, waveBoost: 11, trailR: 4, trailLife: 550, trailBoost: 3.2 };
   var D = [
     "M40.942 0C18.33 0 0 18.33 0 40.94c0 22.612 18.33 40.942 40.942 40.942 22.61 0 40.94-18.33 40.94-40.941S63.552 0 40.942 0M27.768 67.527l2.354 2.5 5.608-4.88 23.928-20.82.966-.84-.047-1.164-.114-2.879-.047-1.17-.822-.673L44.34 25.12 29.472 12.954l-1.343-1.1-.981 1.343-2.748 3.751-.746 1.02 21.313 23.44L26.451 61.78l-1.943 2.137-.068.075.066.07z",
@@ -980,7 +1064,7 @@
     '    float d=length(pa-ba*h);' +
     '    if(d<uTrailR) onTrail=1.0; }' +
     '  float A2 = onTrail>0.5 ? a*blank*uBase*uTrailBoost : A;' +
-    '  vec3 col = onTrail>0.5 ? vec3(0.424,0.706,1.0) : vec3(1.0);' +
+'  vec3 col = onTrail>0.5 ? vec3(0.0) : vec3(0.08,0.09,0.11);' +
     '  gl_FragColor=vec4(col*A2, A2);' +
     '}';
 
@@ -1089,6 +1173,9 @@ function boot() { TARGETS.forEach(function (t) { var el = document.querySelector
 <!-- ===== end Shape Grid ===== -->
 
 
+
+
+
 <!-- Cal element-click embed code begins -->
 <script type="text/javascript">
   (function (C, A, L) { let p = function (a, ar) { a.q.push(ar); }; let d = C.document; C.Cal = C.Cal || function () { let cal = C.Cal; let ar = arguments; if (!cal.loaded) { cal.ns = {}; cal.q = cal.q || []; d.head.appendChild(d.createElement("script")).src = A; cal.loaded = true; } if (ar[0] === L) { const api = function () { p(api, arguments); }; const namespace = ar[1]; api.q = api.q || []; if(typeof namespace === "string"){cal.ns[namespace] = cal.ns[namespace] || api;p(cal.ns[namespace], ar);p(cal, ["initNamespace", namespace]);} else p(cal, ar); return;} p(cal, ar); }; })(window, "https://app.cal.com/embed/embed.js", "init");
@@ -1096,9 +1183,14 @@ function boot() { TARGETS.forEach(function (t) { var el = document.querySelector
   Cal.config = Cal.config || {};
   Cal.config.forwardQueryParams = true;
 
-  Cal.ns.call("ui", {"cssVarsPerTheme":{"light":{"cal-brand":"#5180CD"},"dark":{"cal-brand":"#ffffff"}},"hideEventTypeDetails":false,"layout":"month_view"});
+  Cal.ns.call("ui", {"theme":"light","cssVarsPerTheme":{"light":{"cal-brand":"#5180CD"},"dark":{"cal-brand":"#ffffff"}},"hideEventTypeDetails":false,"layout":"month_view"});
 </script>
 <!-- Cal element-click embed code ends -->
+
+
+
+
+
 
 
 
@@ -1122,9 +1214,16 @@ const COLORS = {
   blue:      { angle: 244, color: hex('#0057E9'), shadowY: 2, blur: 15.3 },
 };
 const DEFAULT_COLOR = COLORS.lightblue;
+// Filename hints -> colour. Works for the ellipse SVGs (slider) and the orb .webp images (desktop grid).
+const NAME_HINTS = [
+  ['lightblue', 'lightblue'], ['marble', 'lightblue'],
+  ['yellow', 'yellow'],       ['mulitling', 'yellow'], ['multiling', 'yellow'],
+  ['red', 'red'],             ['sales', 'red'],
+  ['blue', 'blue'],           ['electrical', 'blue'],
+];
 function colorFor(circle) {
-  const src = (circle.querySelector('.image-63') || {}).src || '';
-  for (const k of Object.keys(COLORS)) if (src.includes(k)) return COLORS[k];
+  const src = ((circle.querySelector('.image-63') || {}).src || '').toLowerCase();
+  for (const [hint, key] of NAME_HINTS) if (src.includes(hint)) return COLORS[key];
   return DEFAULT_COLOR;
 }
 
@@ -1148,7 +1247,16 @@ uniform float uRingColorOpacity, uFbmScale, uFbmPower, uFbmAmplitude, uFbmSpeed;
 uniform vec4 uAudioAverage, uAudioAverageInput, uCumulativeAudio;
 uniform vec3 uColor;
 uniform float uGradAngle, uShadowY, uShadowBlur;
+uniform sampler2D uTexture;
+uniform vec2 uResolution, uTextureResolution;
+uniform float uUseTexture;
 
+vec2 getCoverUv(vec2 uv, vec2 cRes, vec2 tRes){
+  float ca = cRes.x/cRes.y, ta = tRes.x/tRes.y;
+  vec2 sc = vec2(1.0);
+  if (ca > ta) sc.y = ta/ca; else sc.x = ca/ta;
+  return (uv - 0.5)*sc + 0.5;
+}
 vec4 permute4(vec4 x){ return mod(((x*34.0)+1.0)*x, 289.0); }
 vec4 taylorInvSqrt(vec4 r){ return 1.79284291400159 - 0.85373472095314*r; }
 float snoise(vec3 v){
@@ -1249,6 +1357,9 @@ void main(){
   vec2 spos = vec2(uv.x, 1.0 - uv.y) - 0.5;
   float gt = clamp(dot(spos, gdir)/(abs(gdir.x) + abs(gdir.y)) + 0.5, 0.0, 1.0);
   vec3 gradient = mix(vec3(1.0), uColor, gt);
+  // orb .webp circles: use the image itself (distorted by the same animation); ellipse circles keep the gradient design
+  vec3 texColor = texture(uTexture, getCoverUv(uv, uResolution, uTextureResolution)).rgb;
+  gradient = mix(gradient, texColor, uUseTexture);
 
   // audio-reactive ring highlight
   float innerRadius = 0.25;
@@ -1274,7 +1385,7 @@ void main(){
   float dIn = (1.0 - length(sp))*102.0;                 // px distance inside the edge
   float sigma = uShadowBlur*0.5;
   float sAlpha = 1.0/(1.0 + exp(-1.702*(3.0 - dIn)/sigma));
-  color = mix(color, vec3(0.992, 0.980, 0.980), sAlpha);
+  color = mix(color, vec3(0.992, 0.980, 0.980), sAlpha*(1.0 - uUseTexture));
   color = clamp(color, 0.0, 1.0);
   outColor = vec4(color*uAlpha, uAlpha);
 }`;
@@ -1285,6 +1396,7 @@ void main(){
   canvas = gl.canvas;
   canvas.style.cssText = 'position:absolute;inset:0;width:100%;height:100%;border-radius:50%;pointer-events:none;z-index:0;opacity:0;transition:opacity .4s ease';
 
+  const blankTex = new ogl.Texture(gl, { image: new Uint8Array([0, 0, 0, 255]), width: 1, height: 1, generateMipmaps: false });
   program = new Program(gl, {
     vertex: VERT, fragment: FRAG,
     uniforms: {
@@ -1295,6 +1407,7 @@ void main(){
       uRingColorOpacity: { value: 0.12 },
       uFbmScale: { value: 3.25 }, uFbmPower: { value: 2.75 }, uFbmAmplitude: { value: 0.38 }, uFbmSpeed: { value: 6.0 },
       uExposure: { value: 0.0 }, uContrast: { value: 0.0 }, uSaturation: { value: 1.0 },  // neutral so colours match your design exactly
+      uTexture: { value: blankTex }, uResolution: { value: [1, 1] }, uTextureResolution: { value: [1, 1] }, uUseTexture: { value: 0 },
       uColor: { value: DEFAULT_COLOR.color }, uGradAngle: { value: DEFAULT_COLOR.angle*Math.PI/180 },
       uShadowY: { value: DEFAULT_COLOR.shadowY }, uShadowBlur: { value: DEFAULT_COLOR.blur },
     },
@@ -1342,9 +1455,42 @@ function tick() {
   renderer.render({ scene: mesh });
   rafId = requestAnimationFrame(tick);
 }
+// ───────── Orb images as textures (desktop .webp circles) ─────────
+const texCache = {};
+function imgUrl(circle) {
+  const i = circle.querySelector('.image-63');
+  const u = i ? (i.getAttribute('src') || '') : '';
+  return /\.(webp|png|jpe?g|avif)(\?|$)/i.test(u) ? u : '';   // SVG ellipses use the gradient design instead
+}
+function loadTex(url, cb) {
+  if (!ogl || !url) return;
+  if (texCache[url]) { cb && cb(texCache[url]); return; }
+  const img = new Image();
+  img.crossOrigin = 'anonymous';
+  img.onload = () => {
+    try {
+      const e = { tex: new ogl.Texture(gl, { image: img, generateMipmaps: true }), w: img.naturalWidth, h: img.naturalHeight };
+      texCache[url] = e;
+      cb && cb(e);
+    } catch (err) {}
+  };
+  img.src = url;   // if this fails (CORS), the circle simply keeps the gradient version
+}
+function setLook(textured, e) {
+  const u = program.uniforms;
+  u.uUseTexture.value = textured ? 1 : 0;
+  u.uSaturation.value = textured ? 1.35 : 1.0;
+  u.uContrast.value   = textured ? 0.10 : 0.0;
+  u.uExposure.value   = textured ? 0.02 : 0.0;
+  if (textured && e) { u.uTexture.value = e.tex; u.uTextureResolution.value = [e.w, e.h]; }
+}
+
 function attachOrb(circle) {
   if (!ogl) return;
   activeCircle = circle;
+  setLook(false);
+  const url = imgUrl(circle);
+  if (url) loadTex(url, (e) => { if (activeCircle === circle) setLook(true, e); });
   const size = circle.offsetWidth || 200;
   renderer.setSize(size, size);
   const c = colorFor(circle);
@@ -1411,6 +1557,9 @@ function buildAudio(circle, cors) {
   });
 }
 
+// preload the orb images so the animation starts instantly on first play
+(window.requestIdleCallback || ((f) => setTimeout(f, 1500)))(() => circles.forEach((c) => loadTex(imgUrl(c))));
+
 circles.forEach(function (circle) {
   buildAudio(circle, true);
 
@@ -1444,23 +1593,5 @@ circles.forEach(function (circle) {
   });
 });
 </script>
-
-
-
-
-
-
-
-
     </body>
 </html>
-
-
-
-
-
-
-
-
-
-
