@@ -1,0 +1,230 @@
+._95T2qG_wrapper {
+    padding: var(--space-16);
+    align-items: center;
+    display: inline-flex
+}
+
+._95T2qG_card {
+    gap: var(--space-24);
+    width: 300px;
+    padding: var(--space-20);
+    background-color: var(--color-background-primary);
+    border-radius: var(--radius-10);
+    flex-direction: column;
+    display: flex
+}
+
+._95T2qG_icon {
+    width: 80px;
+    height: 80px;
+    color: var(--color-text-primary);
+    display: block
+}
+
+._95T2qG_icon svg {
+    width: 100%;
+    height: 100%;
+    display: block
+}
+
+._95T2qG_body {
+    gap: var(--space-16);
+    flex-direction: column;
+    width: 100%;
+    display: flex
+}
+
+._95T2qG_title {
+    color: var(--color-text-primary);
+    margin: 0
+}
+
+._95T2qG_description {
+    color: var(--color-text-secondary);
+    margin: 0
+}
+
+._95T2qG_link,._95T2qG_description a {
+    color: inherit;
+    text-underline-position: from-font;
+    text-decoration: underline
+}
+
+._95T2qG_link:hover,._95T2qG_description a:hover {
+    color: var(--color-text-primary)
+}
+
+._95T2qG_description p {
+    margin: 0
+}
+
+._95T2qG_description p+p {
+    margin-top: var(--space-8)
+}
+
+._95T2qG_button {
+    width: 100%;
+    display: flex
+}
+
+@media (min-width: 1024px) {
+    ._95T2qG_wrapper {
+        padding:var(--space-24)
+    }
+}
+
+._4b9IVa_section {
+    z-index: 1000;
+    pointer-events: none;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: fixed;
+    inset: 0
+}
+
+html[data-cookie-consent=agreed] ._4b9IVa_section {
+    display: none
+}
+
+._4b9IVa_blur {
+    backdrop-filter: blur(var(--layout-overlay-blur));
+    pointer-events: auto;
+    background-color: #0000004d;
+    position: absolute;
+    inset: 0
+}
+
+._4b9IVa_banner {
+    pointer-events: auto;
+    position: relative
+}
+
+@media (min-width: 1024px) {
+    ._4b9IVa_section {
+        justify-content:flex-end;
+        align-items: flex-end
+    }
+}
+
+.K20gMW_wrapper {
+    padding: var(--space-16);
+    align-items: center;
+    display: inline-flex
+}
+
+.K20gMW_card {
+    gap: var(--space-24);
+    width: 300px;
+    padding: var(--space-20);
+    background-color: var(--color-background-primary);
+    border: var(--layout-stroke) solid var(--color-border-primary);
+    border-radius: var(--radius-10);
+    flex-direction: column;
+    display: flex;
+    position: relative
+}
+
+.K20gMW_close {
+    top: var(--space-20);
+    right: var(--space-20);
+    width: 24px;
+    height: 24px;
+    color: var(--color-text-primary);
+    cursor: pointer;
+    transition: opacity var(--motion-duration-fast) var(--motion-easing-standard);
+    background: 0 0;
+    border: none;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    display: flex;
+    position: absolute
+}
+
+.K20gMW_close:hover {
+    opacity: .6
+}
+
+.K20gMW_close svg {
+    width: 100%;
+    height: 100%;
+    display: block
+}
+
+.K20gMW_icon {
+    width: 80px;
+    height: 80px;
+    color: var(--color-text-primary);
+    display: block
+}
+
+.K20gMW_icon svg {
+    width: 100%;
+    height: 100%;
+    display: block
+}
+
+.K20gMW_body {
+    gap: var(--space-16);
+    flex-direction: column;
+    width: 100%;
+    display: flex
+}
+
+.K20gMW_message {
+    color: var(--color-text-primary);
+    margin: 0
+}
+
+.K20gMW_button {
+    width: 100%;
+    display: flex
+}
+
+@media (min-width: 1024px) {
+    .K20gMW_wrapper {
+        padding:var(--space-24)
+    }
+}
+
+._ygZQq_section {
+    z-index: 900;
+    pointer-events: none;
+    justify-content: center;
+    align-items: center;
+    display: flex;
+    position: fixed;
+    inset: 0
+}
+
+._ygZQq_banner {
+    pointer-events: auto;
+    animation: _ygZQq_languageBannerIn var(--motion-duration-medium) var(--motion-easing-out) both;
+    position: relative
+}
+
+@keyframes _ygZQq_languageBannerIn {
+    0% {
+        opacity: 0;
+        transform: translateY(var(--space-8))
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    ._ygZQq_banner {
+        animation: none
+    }
+}
+
+@media (min-width: 1024px) {
+    ._ygZQq_section {
+        justify-content:flex-end;
+        align-items: flex-end
+    }
+}
