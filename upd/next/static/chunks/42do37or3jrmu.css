@@ -7391,22 +7391,34 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
 @media (max-width: 1023.98px) {
     .S230Kq_heroInner { gap: 64px; padding-block: 136px 88px; }
     .S230Kq_heroCopy { gap: 28px; }
-    .S230Kq_heroTitle { font-size: clamp(38px, 12vw, 60px); line-height: 1.08; white-space: normal; }
+    .S230Kq_heroTitle { font-size: clamp(36px, 11.2vw, 56px); line-height: 1.08; white-space: normal; }
     .S230Kq_heroTitle > p { max-width: 6.4em; min-height: 2.16em; }
     .ae-heroCard {
         --ae-frame: 236px; --ae-hole: 156px; --ae-orb: 116px; --ae-pitch: 166px;
         width: 100%; max-width: 480px; height: 430px; padding: 32px 0;
     }
-    .ae-heroCard .fPWskW_gradientLeft, .ae-heroCard .fPWskW_gradientRight { display: block; }
 }
 @media (prefers-reduced-motion: reduce) {
     .ae-heroCard .fPWskW_track, .ae-orb, .ae-heroCard .fPWskW_frame .fPWskW_slideLabel { transition: none; }
 }
-/* overlap by a pixel so a clipped orb never shows as a hairline at the edge */
-.ae-heroCard .fPWskW_gradientLeft { left: -1px; }
-.ae-heroCard .fPWskW_gradientRight { right: -1px; }
-.ae-heroCard .fPWskW_viewport::before, .ae-heroCard .fPWskW_viewport::after {
-    content: ''; position: absolute; z-index: 2; top: 0; bottom: 0; width: 2px; background: var(--color-background-primary); pointer-events: none;
+/* neighbours dissolve towards the card's sides */
+.ae-lane {
+    position: absolute; inset: 0; overflow: hidden; --ae-soft: 28%;
+    -webkit-mask-image: linear-gradient(90deg, #0000 1%, #000 var(--ae-soft), #000 calc(100% - var(--ae-soft)), #0000 99%);
+    mask-image: linear-gradient(90deg, #0000 1%, #000 var(--ae-soft), #000 calc(100% - var(--ae-soft)), #0000 99%);
 }
-.ae-heroCard .fPWskW_viewport::before { left: -1px; }
-.ae-heroCard .fPWskW_viewport::after { right: -1px; }
+@media (max-width: 1023.98px) { .ae-lane { --ae-soft: 15%; } }
+
+/* small laptops and landscape tablets: headline and card scale together so they never overlap */
+@media (min-width: 1024px) {
+    .ae-heroCard {
+        --ae-card: clamp(400px, calc(33.65vw + 55.4px), 540px);
+        width: var(--ae-card); height: clamp(410px, calc(100svh - 270px), var(--ae-card));
+    }
+}
+@media (min-width: 1024px) {
+    .S230Kq_heroTitle { font-size: min(calc(6.25vw - 21px), 69px); line-height: .96; }
+}
+
+/* a little brighter, so the moving background never washes the first line out */
+.S230Kq_heroTitleLead { color: #fafaf9d1; }

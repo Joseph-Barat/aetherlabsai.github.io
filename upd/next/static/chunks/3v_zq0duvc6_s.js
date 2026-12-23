@@ -6266,9 +6266,10 @@ void main(){
             });
         }
         viewport.appendChild(frame);
-        viewport.appendChild(track);
-        viewport.appendChild(mk('span', 'fPWskW_gradientLeft', { 'aria-hidden': 'true' }));
-        viewport.appendChild(mk('span', 'fPWskW_gradientRight', { 'aria-hidden': 'true' }));
+        // the track fades out at the sides through a mask, so a neighbour is never cut by a hard edge
+        var lane = mk('div', 'ae-lane');
+        lane.appendChild(track);
+        viewport.appendChild(lane);
         card.appendChild(viewport);
 
         var pag = mk('div', 'fPWskW_pagination', { role: 'tablist', 'aria-label': 'Agents' });
