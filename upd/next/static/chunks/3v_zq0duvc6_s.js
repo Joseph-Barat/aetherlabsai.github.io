@@ -6488,3 +6488,400 @@ void main(){
         } else if (n < 200) setTimeout(function () { wait(n + 1); }, 50);
     })(0);
 })();
+
+/* AetherLabs picture gallery beside "Call Analytics Dashboard" (stand-in pictures: set `src` to use a real one) */
+(function () {
+    var SLIDES = [
+        { title: 'Picture 1', text: 'Coming soon', src: '' },
+        { title: 'Picture 2', text: 'Coming soon', src: '' },
+        { title: 'Picture 3', text: 'Coming soon', src: '' },
+        { title: 'Picture 4', text: 'Coming soon', src: '' }
+    ];
+    var ARROW = '<svg class="HdsHZq_icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function owned(el) {
+        return el && Object.keys(el).some(function (k) { return k.indexOf('__react') === 0; });
+    }
+    function mk(tag, cls, attrs) {
+        var e = document.createElement(tag);
+        if (cls) e.className = cls;
+        for (var k in attrs || {}) e.setAttribute(k, attrs[k]);
+        return e;
+    }
+    function build(layout) {
+        var content = layout.querySelector('.CU_oSW_content'), n = SLIDES.length, front = 0, timer = null;
+        var wide = window.matchMedia('(min-width: 1024px)');
+
+        var gallery = mk('div', 'OGV4na_gallery ae-gallery', { role: 'group', 'aria-roledescription': 'carousel', 'aria-label': 'Call analytics pictures' });
+        var slots = SLIDES.map(function (s, i) {
+            var slot = mk('div', 'OGV4na_slot'), card = mk('article', 'VS-MIG_card');
+            var pic = s.src ? mk('img', 'VS-MIG_image', { src: s.src, alt: '', loading: 'lazy', draggable: 'false' }) : mk('div', 'VS-MIG_image ae-standin', { 'data-tone': i % 4 });
+            card.appendChild(pic);
+            var inner = mk('div', 'VS-MIG_inner'), wrap = mk('div', 'VS-MIG_caseCardWrap');
+            var label = mk('div', 'mj4ICG_card VS-MIG_caseCardStatic', { 'data-theme': 'light' });
+            label.innerHTML = '<div class="mj4ICG_row"><div class="mj4ICG_logo"><img class="mj4ICG_logoImage" src="/upd/favicon.svg" alt=""></div><div class="mj4ICG_text"><p class="micro mj4ICG_title"></p><p class="micro mj4ICG_description"></p></div></div>';
+            label.querySelector('.mj4ICG_title').textContent = s.title;
+            label.querySelector('.mj4ICG_description').textContent = s.text;
+            wrap.appendChild(label); inner.appendChild(wrap); card.appendChild(inner); slot.appendChild(card);
+            slot.addEventListener('click', function () {
+                var d = (i - front + n) % n;
+                if (wide.matches && (d === 1 || d === 2)) step(d);
+            });
+            gallery.appendChild(slot);
+            return slot;
+        });
+
+        function place() {
+            slots.forEach(function (s, i) {
+                var d = (i - front + n) % n;
+                s.dataset.pos = d === 0 ? 'current' : d === 1 ? 'peek' : d === 2 ? 'peek-far' : 'before';
+                if (wide.matches && d) s.setAttribute('aria-hidden', 'true'); else s.removeAttribute('aria-hidden');
+            });
+        }
+        // finish a running move at once, so quick clicks never pile up
+        function settle() {
+            if (!timer) return;
+            clearTimeout(timer); timer = null;
+            slots.forEach(function (s) { if (s.dataset.pos === 'exiting') s.dataset.settling = 'true'; });
+            place();
+            void gallery.offsetWidth;
+            slots.forEach(function (s) { delete s.dataset.settling; });
+        }
+        function step(d) {
+            if (!wide.matches) {
+                var w = slots[1].offsetLeft - slots[0].offsetLeft, at = Math.round(gallery.scrollLeft / w);
+                gallery.scrollTo({ left: ((at + d + n) % n) * w, behavior: 'smooth' });
+                return;
+            }
+            settle();
+            if (d > 0) {
+                var out = [];
+                for (var k = 0; k < d; k++) out.push(slots[(front + k) % n]);
+                front = (front + d) % n;
+                place();
+                out.forEach(function (s) { s.dataset.pos = 'exiting'; });
+                timer = setTimeout(settle, 620);
+            } else {
+                front = (front - 1 + n) % n;
+                slots[front].dataset.pos = 'entering';
+                void gallery.offsetWidth;
+                place();
+            }
+        }
+        function nav(cls) {
+            var box = mk('div', cls);
+            [[-1, 'Previous picture', ' OGV4na_navPrev'], [1, 'Next picture', '']].forEach(function (b) {
+                var btn = mk('button', 'HdsHZq_button' + b[2], { type: 'button', 'aria-label': b[1] });
+                btn.innerHTML = ARROW;
+                btn.addEventListener('click', function () { step(b[0]); });
+                box.appendChild(btn);
+            });
+            return box;
+        }
+        content.insertBefore(nav('OGV4na_nav'), content.firstChild);
+        layout.appendChild(gallery);
+        layout.appendChild(nav('OGV4na_navMobile'));
+        place();
+        wide.addEventListener('change', function () { settle(); gallery.scrollLeft = 0; place(); });
+    }
+    (function wait(t) {
+        var layout = document.querySelector('.Y6inFG_root > .xOPB-W_section .CU_oSW_layout');
+        if (owned(layout) && owned(document.querySelector('footer'))) {
+            setTimeout(function () { if (!layout.querySelector('.ae-gallery')) build(layout); }, 100);
+        } else if (t < 200) setTimeout(function () { wait(t + 1); }, 50);
+    })(0);
+})();
+
+/*AE-DASH-START*/
+/* AetherLabs interactive dashboard demo + features box above the three cards (made-up data only) */
+(function () {
+    'use strict';
+    var KEYS = ['b', 'q', 'f', 't', 'o'];
+    var OUT = {
+        b: { label: 'Appointment booked', tone: 'green' }, q: { label: 'Lead qualified', tone: 'blue' },
+        f: { label: 'Follow-up needed', tone: 'amber' }, t: { label: 'Transferred to human', tone: 'amber' },
+        o: { label: 'Other / no action', tone: 'neutral' }
+    };
+    var AVG = 298; // seconds per answered call
+    // 555-01xx numbers are reserved for fiction
+    var CALLS = [
+        { n: '(555) 555-0142', r: 'Furnace not heating', d: 134, o: 'b', s: 'The furnace stopped blowing warm air. A technician visit was booked for 9:00 AM tomorrow.', x: [['Agent', 'Thanks for calling Acme. How can I help?'], ['Caller', 'Our furnace stopped blowing warm air.'], ['Agent', 'I can book a technician. Does tomorrow at 9 work?']] },
+        { n: '(555) 555-0117', r: 'Install quote', d: 312, o: 'q', s: 'Wants a quote for a new system in a three-bedroom home. Details were sent to the sales team.', x: [['Caller', 'How much would a new system cost?'], ['Agent', 'I can get you a quote. How big is the home?'], ['Caller', 'Three bedrooms, about 1,800 square feet.']] },
+        { n: '(555) 555-0163', r: 'Billing question', d: 96, o: 't', s: 'Asked about a charge on the last invoice. The call was passed to the office with full context.', x: [['Caller', 'I have a question about my invoice.'], ['Agent', 'Let me connect you with our office team.'], ['Agent', 'I have passed your details along.']] },
+        { n: '(555) 555-0128', r: 'Maintenance tune-up', d: 187, o: 'b', s: 'Booked a yearly tune-up for Thursday at 2:00 PM and asked for a text reminder.', x: [['Caller', 'I need my yearly tune-up.'], ['Agent', 'Thursday at 2 is open. Shall I book it?'], ['Caller', 'Perfect, thank you.']] },
+        { n: '(555) 555-0195', r: 'AC repair', d: 241, o: 'f', s: 'The AC is noisy but still cooling. Wants a call back after checking the work schedule.', x: [['Caller', 'My AC is making a loud noise.'], ['Agent', 'Is it still cooling the house?'], ['Caller', 'Yes. Can you call me back later?']] },
+        { n: '(555) 555-0109', r: 'Opening hours', d: 48, o: 'o', s: 'Asked about weekend opening hours. The agent answered and no action was needed.', x: [['Caller', 'Are you open on Saturday?'], ['Agent', 'Yes, from 8 in the morning until 4.'], ['Caller', 'Great, thanks.']] },
+        { n: '(555) 555-0174', r: 'No cooling, emergency', d: 205, o: 'b', s: 'No cooling with a baby at home. A same-day emergency visit was booked for 4:30 PM.', x: [['Caller', 'We have no cooling and a baby at home.'], ['Agent', 'I will treat this as an emergency.'], ['Agent', 'A technician can be there at 4:30 today.']] },
+        { n: '(555) 555-0151', r: 'Install quote', d: 268, o: 'q', s: 'Comparing prices for a heat pump. Shared a budget and asked for an email estimate.', x: [['Caller', 'I am comparing heat pump prices.'], ['Agent', 'Happy to help. Do you have a budget in mind?'], ['Caller', 'I do. Can you email me an estimate?']] },
+        { n: '(555) 555-0136', r: 'AC repair', d: 173, o: 'b', s: 'The AC is leaking water. A repair visit was booked for Friday at 11:00 AM.', x: [['Caller', 'Water is leaking from my AC.'], ['Agent', 'I can send someone on Friday at 11.'], ['Caller', 'Yes, please book that.']] }
+    ];
+    var I = {
+        Overview: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>',
+        Calls: '<path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.800 19.800 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.800 19.800 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.13.96.36 1.900.7 2.810a2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45c.91.34 1.850.57 2.810.7A2 2 0 0 1 22 16.920z"/>',
+        Leads: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.870M16 3.130a4 4 0 0 1 0 7.750"/>',
+        Appointments: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>',
+        Analytics: '<path d="M3 3v18h18M8 17v-4M13 17V6M18 17V9"/>',
+        moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+        sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.930 4.930l1.410 1.410M17.660 17.660l1.410 1.410M2 12h2M20 12h2M6.340 17.660l-1.410 1.410M19.070 4.930l-1.410 1.410"/>',
+        sound: '<path d="M11 4.700a.7.7 0 0 0-1.200-.5L6.400 7.600A1.400 1.400 0 0 1 5.400 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.400a1.400 1.400 0 0 1 1 .4l3.400 3.400a.7.7 0 0 0 1.200-.5zM16 9a5 5 0 0 1 0 6M19.400 18.400a9 9 0 0 0 0-12.700"/>',
+        search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.300-4.300"/>', filter: '<path d="M3 6h18M7 12h10M10 18h4"/>', down: '<path d="m6 9 6 6 6-6"/>',
+        save: '<path d="M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5"/>', info: '<circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/>', out: '<path d="M7 7h10v10M7 17 17 7"/>',
+        dots: '<circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/>', back: '<path d="M3 12a9 9 0 1 0 9-9 9.750 9.750 0 0 0-6.740 2.740L3 8M3 3v5h5"/>', fwd: '<path d="M21 12a9 9 0 1 1-9-9c2.520 0 4.930 1 6.740 2.740L21 8M21 3v5h-5"/>',
+        play: '<path fill="currentColor" d="m6 3 14 9-14 9z"/>', incoming: '<path d="M16 2v6h6M22 2l-6 6"/><path d="M22 16.920v3a2 2 0 0 1-2.180 2 19.800 19.800 0 0 1-8.630-3.070 19.500 19.500 0 0 1-6-6 19.800 19.800 0 0 1-3.070-8.670A2 2 0 0 1 4.110 2h3a2 2 0 0 1 2 1.720c.13.96.36 1.900.7 2.810a2 2 0 0 1-.45 2.110L8.090 9.910a16 16 0 0 0 6 6l1.270-1.270a2 2 0 0 1 2.110-.45c.91.34 1.850.57 2.810.7A2 2 0 0 1 22 16.920z"/>',
+        x: '<path d="M18 6 6 18M6 6l12 12"/>'
+    };
+    function icon(k) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[k] + '</svg>'; }
+    function int(v) { return Math.round(v).toLocaleString('en-US'); }
+    function dur(s) { s = Math.round(s); return (s >= 60 ? Math.floor(s / 60) + 'm ' : '') + String(s % 60).padStart(s >= 60 ? 2 : 1, '0') + 's'; }
+    function pct(a, b) { return b ? Math.round(a / b * 100) : 0; }
+    var FMT = { int: int, usd: function (v) { return '$' + int(v); }, pct: function (v) { return Math.round(v) + '%'; }, dur: dur };
+
+    // 30 uneven days that always add up to the month's totals
+    var TOTAL = { b: 371, q: 331, f: 162, t: 143, o: 556, miss: 108 }, SAVED = 1664 / 1455;
+    var DAYS = (function () {
+        var seed = 11, out = [];
+        function rnd() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+        for (var i = 0; i < 30; i++) {
+            var date = new Date(); date.setHours(12, 0, 0, 0); date.setDate(date.getDate() - 29 + i);
+            out.push({ date: date, w: (date.getDay() % 6 === 0 ? 30 : 58) * (.68 + rnd() * .64) });
+        }
+        Object.keys(TOTAL).forEach(function (k) {
+            var w = out.map(function (d) { return (k === 'miss' ? d.o : d.w) * (.8 + rnd() * .4); }), all = w.reduce(function (a, b) { return a + b; }), run = 0, done = 0;
+            out.forEach(function (d, i) { run += w[i]; var upto = Math.round(run / all * TOTAL[k]); d[k] = upto - done; done = upto; });
+        });
+        return out;
+    })();
+    function tot(d) { return d.b + d.q + d.f + d.t + d.o; }
+    function ans(d) { return tot(d) - d.miss; }
+    var M = { // one value per day
+        calls: tot, answered: ans, minutes: function (d) { return ans(d) * 7227 / 1455; }, resolved: function (d) { return ans(d) - d.t; }, saved: function (d) { return ans(d) * SAVED; }
+    };
+
+    function build(tray, cards) {
+        var S = { bucket: 'day', day: null, hi: null, open: null };
+        var list = CALLS.map(function (c, i) { return { c: c, ago: [2, 9, 16, 28, 41, 55, 72, 96, 121][i] }; });
+        var START = Date.now();
+
+        var row = document.createElement('div');
+        row.className = 'aed-dashRow';
+        row.innerHTML =
+            '<div class="aed-dash"><div class="aed-app" data-mode="dark" role="group" aria-label="Interactive demo of the AetherLabs dashboard, with demo data">' +
+                '<div class="aed-side"><div class="aed-brand"><img src="/upd/images/voice/app-logo.jpg" alt=""><span>AetherLabs</span></div><div class="aed-find" aria-hidden="true">' + icon('search') + '<span>Search</span><kbd>Ctrl K</kbd></div><div class="aed-menu">Menu</div>' +
+                '<div class="aed-nav" aria-hidden="true">' + ['Overview', 'Calls', 'Leads', 'Appointments', 'Analytics'].map(function (v) {
+                    return '<div class="aed-item' + (v === 'Overview' ? ' is-here' : '') + '">' + icon(v) + '<span>' + v + '</span></div>';
+                }).join('') + '</div><div class="aed-note">Demo data · AetherLabs</div></div>' +
+                '<div class="aed-panel"><div class="aed-head"><b class="aed-title">Dashboard</b><span class="aed-pick" aria-hidden="true">Last 30 days' + icon('down') + '</span><span class="aed-sound" aria-hidden="true">' + icon('sound') + '</span>' +
+                    '<button type="button" class="aed-mode" aria-label="Switch between dark and light">' + icon('sun') + '</button><i class="aed-rule"></i><span class="aed-co"><i>AC</i><span>Acme</span></span></div>' +
+                    '<div class="aed-main"></div><aside class="aed-sheet" inert></aside></div>' +
+            '</div></div>' +
+            '<div class="aed-feats"><p class="xxs aed-featsLabel">Every call, <span>on the record</span></p>' +
+                '<div class="aed-featsTop"><p class="aed-featsNum">24/7</p><p class="xxs aed-featsSub">calls answered and logged in one place</p></div>' +
+                '<div class="aed-featList"></div></div>';
+        tray.insertBefore(row, cards);
+        var app = row.querySelector('.aed-app'), main = row.querySelector('.aed-main'), sheet = row.querySelector('.aed-sheet');
+        function $(s) { return main.querySelector(s); }
+        function $$(s) { return [].slice.call(main.querySelectorAll(s)); }
+        function days() { // days, or groups of seven like the real chart
+            if (S.bucket === 'day') return DAYS;
+            var out = [];
+            for (var i = 0; i < 30; i += 7) out.push(DAYS.slice(i, i + 7).reduce(function (a, d) {
+                if (!a) return Object.assign({}, d);
+                KEYS.concat('miss').forEach(function (k) { a[k] += d[k]; }); a.end = d.date; return a;
+            }, null));
+            return out;
+        }
+        function sum(k, ds) { return (ds || days()).reduce(function (a, d) { return a + (M[k] ? M[k](d) : d[k]); }, 0); }
+        function dayName(d) { return (d.date || d).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }); }
+
+        /* ---- numbers ---- */
+        function kpis() { // label, number, format, small line, daily value
+            var n = sum('calls'), a = sum('answered'), v = sum('resolved');
+            return [['Calls answered', a, 'int', pct(a, n) + '% of ' + int(n) + ' calls', 'answered'], ['Minutes', sum('minutes'), 'int', 'Avg ' + dur(AVG) + ' per call', 'minutes'], ['Calls resolved', v, 'int', pct(v, a) + '% handled without a human', 'resolved', 'Answered calls your AI agent handled from start to finish, without transferring to a person.'], ['Cost saved', sum('saved'), 'usd', 'vs. staff answering these calls', 'saved', 'What these calls would have cost if handled by your staff, minus what the AI agent cost to run.']];
+        }
+        /* ---- pieces ---- */
+        function kpiHtml() {
+            return '<div class="aed-kpis" data-part="kpis">' + kpis().map(function (k) {
+                return '<div class="aed-kpi"><span>' + k[0] + (k[5] ? '<i title="' + k[5] + '">' + icon('info') + '</i>' : '') + '</span><b></b><small></small></div>';
+            }).join('') + '</div>';
+        }
+        function chartHtml() {
+            return '<div class="aed-card aed-chart" data-part="chart"><div class="aed-seg"><button type="button" data-bucket="day">Day</button><button type="button" data-bucket="week">Week</button></div><p class="aed-chartTitle"></p><h4><b class="aed-total"></b> <small class="aed-unit"></small></h4>' +
+                '<div class="aed-plotWrap"><div class="aed-axis"></div><div class="aed-plot"><div class="aed-gridl"><i></i><i></i><i></i></div><div class="aed-marks"></div><div class="aed-tip"></div></div></div><div class="aed-dates"></div>' +
+                '<div class="aed-legend">' + KEYS.map(function (k) { return '<span><i data-c="' + k + '"></i>' + OUT[k].label + '</span>'; }).join('') + '</div></div>';
+        }
+        function sideHtml() {
+            return '<div class="aed-card aed-outs" data-part="side"><span class="aed-btn" aria-hidden="true">View all' + icon('out') + '</span><p class="aed-sideTitle">Call outcomes</p><h4><b class="aed-done"></b> <small>calls with a result</small></h4><div class="aed-strip">' + KEYS.map(function (k) { return '<i data-c="' + k + '" data-k="' + k + '"></i>'; }).join('') + '</div><ul>' +
+                KEYS.map(function (k) { return '<li data-k="' + k + '"><div><i data-c="' + k + '"></i><span>' + OUT[k].label + '</span><em></em></div><u><i data-c="' + k + '"></i></u></li>'; }).join('') + '</ul></div>';
+        }
+        function rows() { return list.slice(0, 2); }
+        function when(r) { return new Date(START - r.ago * 6e4); }
+        function clock(d) { return d.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit' }); }
+        function full(d) { return d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
+        function rowsHtml() {
+            return rows().map(function (r, i) {
+                return '<button type="button" class="aed-row" data-r="' + i + '"><span class="aed-who"><i>' + icon('incoming') + '</i><b>' + r.c.n + '</b></span><span class="aed-reason">' + r.c.r + '</span><span class="aed-dur">' + dur(r.c.d) + '</span><span><em class="aed-badge" data-tone="' + OUT[r.c.o].tone + '">' + OUT[r.c.o].label + '</em></span><span class="aed-date">' + full(when(r)) + ' <small>' + clock(when(r)) + '</small></span><span class="aed-dots">' + icon('dots') + '</span></button>';
+            }).join('');
+        }
+        function tableHtml() {
+            return '<div class="aed-card aed-table" data-part="table"><div class="aed-tableHead"><p>Recent calls</p><small class="aed-sample">Demo data</small><div class="aed-tools" aria-hidden="true"><span class="aed-btn aed-box">' + icon('search') + 'Search</span><span class="aed-btn">' + icon('filter') + 'Filter</span><span class="aed-btn">' + icon('save') + 'Export</span></div></div>' +
+                '<div class="aed-row aed-cols" aria-hidden="true"><span>Caller</span><span class="aed-reason">Reason</span><span class="aed-dur">Duration</span><span>Outcome</span><span class="aed-date">Date</span><span class="aed-dots">Action</span></div><div class="aed-rows">' + rowsHtml() + '</div></div>';
+        }
+
+        /* ---- drawing ---- */
+        function draw() {
+            main.innerHTML = kpiHtml() + '<div class="aed-mid">' + chartHtml() + sideHtml() + '</div>' + tableHtml();
+            fill(); marks(true); segs();
+        }
+        function segs() { app.querySelectorAll('[data-bucket]').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.bucket === S.bucket); }); }
+        function fill() { // numbers
+            var ks = kpis();
+            $$('.aed-kpi').forEach(function (el, i) {
+                var k = ks[i];
+                el.querySelector('b').textContent = FMT[k[2]](k[1]);
+                el.querySelector('small').textContent = k[3];
+            });
+            side();
+        }
+        function side() {
+            var n = sum('calls'); $('.aed-done').textContent = int(n - sum('o'));
+            KEYS.forEach(function (k) {
+                var v = sum(k), li = $('li[data-k=' + k + ']');
+                $('.aed-strip [data-k=' + k + ']').style.flexGrow = v;
+                li.querySelector('em').innerHTML = int(v) + ' <b>(' + pct(v, n) + '%)</b>';
+                li.querySelector('u i').style.width = pct(v, n) + '%';
+            });
+        }
+        function scale(v) { var m = Math.max.apply(0, v), step = [2, 4, 5, 8, 10, 15, 20, 30, 40, 50, 60, 80, 100, 125, 150, 200, 250, 300, 400, 500, 600].find(function (s) { return s * 4 >= m; }) || 1000; return step * 4; }
+        function marks(grow) { // stacked outcomes, or one small card's number per day
+            var ds = days(), vals = ds.map(tot), top = scale(vals), box = $('.aed-marks');
+            $('.aed-chartTitle').textContent = 'Call volume';
+            $('.aed-total').textContent = int(sum('calls'));
+            $('.aed-unit').textContent = 'calls · last 30 days';
+            $('.aed-axis').innerHTML = [4, 3, 2, 1, 0].map(function (i) { return '<span>' + top / 4 * i + '</span>'; }).join('');
+            var slim = $('.aed-plot').clientWidth < 330, every = S.bucket === 'week' ? 1 : slim ? 7 : 5;
+            $('.aed-dates').innerHTML = ds.map(function (d, i) { return (ds.length - 1 - i) % every ? '' : '<span style="left:' + (i + .5) / ds.length * 100 + '%">' + dayName(d) + '</span>'; }).join('');
+            if (box.children.length !== ds.length || grow) box.innerHTML = ds.map(function (d, i) {
+                return '<div class="aed-bar"><div style="--i:' + i + '">' + KEYS.slice().reverse().map(function (s) { return '<i data-c="' + s + '" data-k="' + s + '"></i>'; }).join('') + '</div></div>';
+            }).join('');
+            ds.forEach(function (d, i) {
+                var bar = box.children[i].firstChild; bar.style.height = vals[i] / top * 100 + '%';
+                KEYS.slice().reverse().forEach(function (s, j) { bar.children[j].style.flexGrow = d[s]; });
+            });
+            box.classList.toggle('is-grow', !!grow); box.dataset.bucket = S.bucket;
+        }
+        function setDay(i) {
+            if (S.day === i) return;
+            S.day = i;
+            var plot = $('.aed-plot'), tip = $('.aed-tip'), ds = days();
+            plot.classList.toggle('has-day', i != null);
+            $$('.aed-bar').forEach(function (b, j) { b.classList.toggle('is-on', j === i); });
+            if (i == null) return;
+            var d = ds[i], w = plot.clientWidth, px = (i + .5) / ds.length * w;
+            var title = S.bucket === 'day' ? d.date.toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric' }) : dayName(d) + ' – ' + dayName(d.end || d.date);
+            tip.innerHTML = '<b>' + title + '</b>' + KEYS.map(function (k) { return [k, OUT[k].label, int(d[k])]; }).concat([['', 'Total', int(tot(d))]]).map(function (a) { return '<span>' + (a[0] ? '<i data-c="' + a[0] + '"></i>' : '') + a[1] + '<em>' + a[2] + '</em></span>'; }).join('');
+            var tw = tip.offsetWidth;
+            tip.style.transform = 'translateX(' + Math.round(px + 12 + tw > w ? Math.max(0, px - tw - 12) : px + 12) + 'px)';
+        }
+        function setHi(k) { S.hi = k; if (k) main.dataset.hi = k; else delete main.dataset.hi; }
+
+        /* ---- call details ---- */
+        var sheetT;
+        function openSheet(r) {
+            clearTimeout(sheetT);
+            if (S.open === r) return;
+            S.open = r;
+            var c = r.c, at = 2;
+            function mmss(s) { return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0'); }
+            sheet.innerHTML = '<button type="button" class="aed-x" aria-label="Close call details">' + icon('x') + '</button><b>' + c.n + '</b><small>' + c.r + '</small><em class="aed-badge" data-tone="' + OUT[c.o].tone + '">' + OUT[c.o].label + '</em>' +
+                '<div class="aed-facts">' + [['Date', full(when(r))], ['Time', clock(when(r))], ['Duration', dur(c.d)], ['Direction', 'Inbound']].map(function (f) { return '<div><small>' + f[0] + '</small>' + f[1] + '</div>'; }).join('') + '</div>' +
+                '<h5>Summary</h5><p>' + c.s + '</p><h5>Recording</h5><div class="aed-player" aria-hidden="true"><i>' + icon('play') + '</i><div><u></u><small>0:00<span>' + mmss(c.d) + '</span></small></div><p>' + icon('back') + '10s&nbsp;&nbsp; 10s' + icon('fwd') + '<b>1×</b>' + icon('save') + '</p></div>' +
+                '<h5>Transcript</h5><div class="aed-talk">' + c.x.map(function (l) { var t = mmss(at); at += 3 + Math.round(l[1].length / 11); return '<div data-who="' + l[0] + '"><small>' + (l[0] === 'Agent' ? 'AI agent' : 'Caller') + ' · ' + t + '</small><p>' + l[1] + '</p></div>'; }).join('') + '</div>';
+            sheet.inert = false; sheet.classList.add('is-open');
+            $$('.aed-row').forEach(function (b) { b.classList.toggle('is-open', list[b.dataset.r] === r); });
+        }
+        function closeSheet() {
+            clearTimeout(sheetT);
+            if (!S.open) return;
+            var back = sheet.contains(document.activeElement) && $('.aed-row.is-open');
+            S.open = null; sheet.classList.remove('is-open'); sheet.inert = true;
+            $$('.aed-row.is-open').forEach(function (b) { b.classList.remove('is-open'); });
+            if (back) back.focus({ preventScroll: true });
+        }
+        function later(fn, ms) { clearTimeout(sheetT); sheetT = setTimeout(fn, ms); }
+
+        function bucket(b) { if (b === S.bucket) return; setDay(null); S.bucket = b; marks(true); segs(); }
+
+        /* ---- pointer, touch and keyboard ---- */
+        var mouse = function (e) { return e.pointerType === 'mouse'; };
+        var lastType = '';
+        app.addEventListener('pointerdown', function (e) { lastType = e.pointerType; });
+        app.addEventListener('click', function (e) {
+            var b = e.target.closest('button'); if (!b) return;
+            if (b.dataset.bucket) bucket(b.dataset.bucket);
+            else if (b.classList.contains('aed-mode')) { var dark = app.dataset.mode !== 'dark'; app.dataset.mode = dark ? 'dark' : 'light'; b.innerHTML = icon(dark ? 'sun' : 'moon'); }
+            else if (b.classList.contains('aed-x')) closeSheet();
+            else if (b.dataset.r) {
+                openSheet(list[b.dataset.r]);
+                if (!e.detail) sheet.querySelector('.aed-x').focus({ preventScroll: true }); // opened from the keyboard
+            }
+        });
+        app.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeSheet(); });
+        function onPlot(e) {
+            var p = e.target.closest('.aed-plot');
+            if (!p) { if (mouse(e)) setDay(null); return; }
+            var b = p.getBoundingClientRect(), f = Math.min(.9999, Math.max(0, (e.clientX - b.left) / b.width));
+            setDay(Math.floor(f * days().length));
+        }
+        main.addEventListener('pointermove', onPlot);
+        main.addEventListener('pointerdown', onPlot);
+        main.addEventListener('pointerover', function (e) {
+            var k = e.target.closest('.aed-outs [data-k]'), r = e.target.closest('.aed-row');
+            setHi(k ? k.dataset.k : null);
+            if (!mouse(e)) return;
+            if (r) later(function () { openSheet(list[r.dataset.r]); }, S.open ? 60 : 160); else if (S.open) later(closeSheet, 260); else clearTimeout(sheetT);
+        });
+        sheet.addEventListener('pointerenter', function () { clearTimeout(sheetT); });
+        app.addEventListener('pointerleave', function (e) { if (mouse(e)) { setDay(null); setHi(null); later(closeSheet, 260); } });
+
+        /* ---- features box ---- */
+        var FEATS = [ // title, line, part of the demo to light up, extra
+            ['Call tracking', 'Every call and its outcome, day by day.', 'chart'],
+            ['Recordings & transcripts', 'Listen back to any call and read what was said.', 'table', function () { openSheet(rows()[0]); }],
+            ['Lead capture', 'Every caller’s details and reason, saved for you.', 'both', function () { setHi('q'); }],
+            ['Appointment booking', 'Booked straight into your calendar.', 'both', function () { setHi('b'); }],
+            ['Performance at a glance', 'Calls, minutes and cost saved, always up to date.', 'kpis']
+        ];
+        var feats = row.querySelector('.aed-featList'), spotT;
+        feats.innerHTML = FEATS.map(function (f, i) { return '<button type="button" class="aed-feat" data-f="' + i + '"><span class="xs">' + f[0].replace('&', '&amp;') + '</span><span class="aed-featText"><span class="xxs">' + f[1] + '</span></span></button>'; }).join('');
+        function light(i) { [].forEach.call(feats.children, function (b, j) { b.classList.toggle('is-on', j === i); }); }
+        function spot(i) {
+            var f = FEATS[i];
+            light(i); closeSheet(); setHi(null); setDay(null);
+            app.dataset.spot = f[2];
+            if (f[3]) f[3]();
+        }
+        function unspot() {
+            clearTimeout(spotT);
+            if (!app.dataset.spot) return;
+            delete app.dataset.spot; closeSheet(); setHi(null); light(-1);
+        }
+        feats.addEventListener('pointerover', function (e) {
+            var b = e.target.closest('.aed-feat'); if (!b || !mouse(e) || b.classList.contains('is-on')) return;
+            clearTimeout(spotT); spotT = setTimeout(function () { spot(+b.dataset.f); }, 90);
+        });
+        feats.addEventListener('pointerleave', function (e) { if (mouse(e)) unspot(); });
+        feats.addEventListener('click', function (e) { var b = e.target.closest('.aed-feat'); if (!b) return; clearTimeout(spotT); spot(+b.dataset.f); });
+        feats.addEventListener('focusout', function (e) { if (!feats.contains(e.relatedTarget) && !feats.matches(':hover')) unspot(); });
+        app.addEventListener('pointerdown', function () { unspot(); }, true);
+
+        draw();
+    }
+
+    function owned(el) { return el && Object.keys(el).some(function (k) { return k.indexOf('__react') === 0; }); }
+    (function wait(t) {
+        var cards = document.querySelector('.Y6inFG_root > .xOPB-W_section .xOPB-W_cardsRow');
+        if (owned(cards) && owned(document.querySelector('footer'))) {
+            setTimeout(function () { if (!cards.parentNode.querySelector('.aed-dashRow')) build(cards.parentNode, cards); }, 100);
+        } else if (t < 1200) setTimeout(function () { wait(t + 1); }, 50);
+    })(0);
+})();
+/*AE-DASH-END*/
