@@ -1007,15 +1007,24 @@
                         })]
                     })]
                 }), y && (0,
-                t.jsx)("div", {
+                t.jsxs)("div", {
                     className: i.default.ctaSlot,
-                    children: (0,
+                    children: [(0,
+                    t.jsx)("span", {
+                        className: "HGB-Fa_loginPill",
+                        children: (0,
+                        t.jsx)("a", {
+                            className: `xxs ${i.default.navLink} HGB-Fa_loginLink`,
+                            href: "https://app.aetherlabsai.com/sign-in",
+                            children: "Log in"
+                        })
+                    }), (0,
                     t.jsx)(o.f, {
                         href: y.href,
                         ...(0,
                         l.a)(y.isExternal),
                         children: y.label
-                    })
+                    })]
                 })]
             })
         })

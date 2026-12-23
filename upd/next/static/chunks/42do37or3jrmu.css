@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap");
 .u2jUVa_surface {
     position: absolute;
     inset: 0;
@@ -7205,3 +7206,145 @@ a._51OSvW_card:hover ._51OSvW_date,a._51OSvW_card:hover ._51OSvW_authorName {
     .HGB-Fa_header[data-theme=light] .HGB-Fa_openPanelLink:hover { background-color: var(--color-background-primary) }
     .HGB-Fa_header[data-theme=dark] .HGB-Fa_openPanelLink:hover { background-color: #fafaf938 }
 }
+
+
+/* Inter font (replaces Riforma LL) */
+html body, html body * { font-family: Inter, sans-serif !important; }
+html body * { letter-spacing: -0.011em !important; }
+html body h1, html body h1 * { letter-spacing: -0.035em !important; }
+html body h2, html body h2 * { letter-spacing: -0.025em !important; }
+
+/* Log in link next to Book a demo */
+.HGB-Fa_ctaSlot { gap: var(--space-8); }
+.HGB-Fa_ctaSlot .HGB-Fa_loginLink {
+    border-radius: 6px;
+    background-color: transparent;
+    box-shadow: none;
+    transition: background-color var(--motion-duration-quick) ease, box-shadow var(--motion-duration-quick) ease, color .16s;
+}
+.HGB-Fa_header .HGB-Fa_ctaSlot .HGB-Fa_loginLink:hover,
+.HGB-Fa_header .HGB-Fa_ctaSlot .HGB-Fa_loginLink:focus-visible {
+    background-color: #fafaf938;
+    box-shadow: inset 0 0 0 1px #fafaf91f;
+}
+.HGB-Fa_header[data-theme=light] .HGB-Fa_ctaSlot .HGB-Fa_loginLink:hover,
+.HGB-Fa_header[data-theme=light] .HGB-Fa_ctaSlot .HGB-Fa_loginLink:focus-visible {
+    background-color: var(--color-background-primary);
+    box-shadow: 0 0 0 1px #1111110f, 0 1px 3px #11111414;
+}
+
+/* Log in sits in its own panel, matching the nav bar */
+.HGB-Fa_loginPill {
+    padding: var(--space-4);
+    background-color: var(--color-header-primary);
+    backdrop-filter: blur(var(--layout-background-blur));
+    -webkit-backdrop-filter: blur(var(--layout-background-blur));
+    border-radius: var(--radius-5);
+    align-items: center;
+    display: inline-flex;
+    transition: background-color var(--motion-duration-theme) var(--motion-easing-standard);
+}
+
+/* AetherLabs revenue chart card */
+.ae-chartCard {
+    background:
+        radial-gradient(120% 70% at 30% 18%, #2a4f86 0%, rgba(42,79,134,0) 60%),
+        radial-gradient(90% 60% at 85% 75%, #0f2347 0%, rgba(15,35,71,0) 70%),
+        linear-gradient(160deg, #1b3561 0%, #0e1d3a 55%, #0a1428 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    isolation: isolate;
+}
+.ae-chartGrain {
+    position: absolute; inset: 0; z-index: -1; opacity: .35; mix-blend-mode: overlay;
+    background-image: url(/upd/images/hero/grain.webp); background-size: 200px;
+}
+.ae-chart { width: 65%; container-type: inline-size; margin-top: -4%; }
+.ae-chartLabel {
+    display: flex; align-items: center; gap: 4cqw; margin: 0 0 8cqw;
+    color: #fff; font-size: max(12px, 3.4cqw); line-height: 1.2;
+}
+.ae-chartKey { width: 3.6cqw; height: 3.6cqw; background: #fff; flex: none; }
+.ae-chartGrid {
+    display: grid; grid-template-columns: repeat(16, 1fr); gap: 2.8cqw;
+}
+.ae-cell {
+    aspect-ratio: 1; background: rgba(255,255,255,.16);
+    transition: background-color .35s var(--motion-easing-out-strong, ease-out), transform .35s var(--motion-easing-out-strong, ease-out);
+}
+.ae-cell.on { background: #fff; transform: scale(1.08); }
+.ae-chartCard .ae-cell:not(.on) { transform: scale(1); }
+#aether-revenue .bnCTGq_tab:not([data-open]):hover { border-color: var(--color-border-secondary, #11111433); }
+@media (prefers-reduced-motion: reduce) { .ae-cell { transition: none } }
+
+/* ===== Hero test: text on the left, voice agent card on the right ===== */
+.S230Kq_heroInner { align-items: flex-start; padding-inline: var(--grid-margin); }
+.S230Kq_heroCopy, .S230Kq_heroTitle, .S230Kq_powered { text-align: left; align-items: flex-start; }
+.S230Kq_caseStudy { justify-content: flex-start; }
+.ae-heroCard {
+    position: absolute; z-index: 3; top: 50%; right: var(--grid-margin);
+    transform: translateY(-50%);
+    box-shadow: 0 30px 80px -30px #0a142866;
+    animation: ae-cardIn .9s var(--motion-easing-out-strong, cubic-bezier(.16,1,.3,1)) both;
+}
+@keyframes ae-cardIn { from { opacity: 0; transform: translateY(calc(-50% + 24px)) scale(.97); } to { opacity: 1; transform: translateY(-50%); } }
+.ae-heroCard .fPWskW_togglesDesktop { display: inline-flex; }
+@media (max-width: 1023.98px) {
+    .S230Kq_heroInner { flex-direction: column; justify-content: center; align-items: flex-start; gap: var(--space-32, 32px); }
+    .ae-heroCard { position: relative; top: auto; right: auto; align-self: center; transform: none; animation-name: ae-cardInM; }
+    @keyframes ae-cardInM { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+    .ae-heroCard .xwMMUG_toggle { padding-inline: var(--space-12); }
+}
+
+/* agent orbs */
+.ae-orb {
+    position: relative; width: 132px; aspect-ratio: 1; border-radius: 50%; padding: 0; border: 0;
+    background: none; cursor: pointer; display: grid; place-items: center;
+    transition: width var(--motion-duration-medium) var(--motion-easing-out), transform .3s ease;
+}
+.fPWskW_slideInactive .ae-orb { width: 96px; }
+@media (max-width: 1023.98px) { .ae-orb { width: 92px; } .fPWskW_slideInactive .ae-orb { width: 72px; } }
+.ae-orb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; pointer-events: none; }
+.ae-orbPlay {
+    position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%;
+    background: #fafaf9e6; color: #111; display: grid; place-items: center;
+    box-shadow: 0 4px 14px #0000002e; transition: transform .25s var(--motion-easing-out, ease-out), opacity .25s;
+}
+.ae-orbPlay svg { width: 16px; height: 16px; }
+.ae-orbPlay .ae-pause { display: none; }
+.fPWskW_slideInactive .ae-orbPlay { opacity: 0; transform: scale(.6); }
+.fPWskW_slideActive .ae-orb:hover .ae-orbPlay { transform: scale(1.08); }
+.ae-orb.is-playing .ae-play { display: none; }
+.ae-orb.is-playing .ae-pause { display: block; }
+.ae-heroCard .fPWskW_frameFooter .ae-frameHint { color: var(--color-text-secondary); margin: 0; }
+@media (prefers-reduced-motion: reduce) { .ae-heroCard { animation: none; } }
+
+/* hero card: let the neighbouring agents peek in at the edges */
+.ae-heroCard .fPWskW_track { --slide-w-inactive: 160px; }
+.ae-heroCard .fPWskW_slideInactive { width: 160px; }
+.ae-heroCard .fPWskW_slideInactive .fPWskW_logoWrap { width: 150px; }
+@media (max-width: 1023.98px) {
+    .ae-heroCard .fPWskW_track { --slide-w-inactive: 120px; }
+    .ae-heroCard .fPWskW_slideInactive { width: 120px; visibility: visible; }
+    .ae-heroCard .fPWskW_slideInactive .fPWskW_logoWrap { width: 110px; }
+}
+
+.ae-heroCard { pointer-events: auto; }
+
+/* voice-reactive orb (WebGL canvas laid over the playing agent's image) */
+.ae-orbCanvas {
+    position: absolute; inset: 0; width: 100% !important; height: 100% !important;
+    border-radius: 50%; pointer-events: none; z-index: 0; opacity: 0; transition: opacity .4s ease;
+}
+.ae-orbCanvas.is-on { opacity: 1; }
+
+/* the agent card leaves with the hero text: same progress, same 80px drift */
+.ae-heroCard {
+    animation-fill-mode: backwards;
+    --ae-fade: var(--phase-0, 0);
+    opacity: calc(1 - var(--ae-fade));
+    translate: 0 calc(var(--ae-fade) * -1 * var(--space-80, 80px));
+    will-change: opacity, translate;
+}
+.ae-heroCard.is-gone { visibility: hidden; pointer-events: none; }
