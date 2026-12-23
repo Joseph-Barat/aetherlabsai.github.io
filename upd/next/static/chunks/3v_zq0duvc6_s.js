@@ -6218,7 +6218,7 @@ void main(){
         { name: 'Multilingual', cat: 2, orb: '6b0b17b52b92370e49ec681f_orb-mulitling', audio: 'kiril.mp3', color: 'yellow' }
     ];
     var N = AGENTS.length;
-    var PLAY = '<svg class="ae-play" viewBox="0 0 16 16" fill="currentColor"><path d="M5 3.2v9.6a.6.6 0 0 0 .9.5l7.6-4.8a.6.6 0 0 0 0-1L5.9 2.7a.6.6 0 0 0-.9.5z"/></svg>' +
+    var PLAY = '<svg class="ae-play" viewBox="0 0 16 16" fill="currentColor"><path d="M5.6 4.4v7.2L11.6 8z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>' +
                '<svg class="ae-pause" viewBox="0 0 16 16" fill="currentColor"><rect x="3.5" y="2.5" width="3" height="11" rx=".8"/><rect x="9.5" y="2.5" width="3" height="11" rx=".8"/></svg>';
     function owned(el) {
         return el && Object.keys(el).some(function (k) { return k.indexOf('__react') === 0; });
@@ -6248,12 +6248,12 @@ void main(){
         var frameLabel = frame.querySelector('p');
         var track = mk('ul', 'fPWskW_track');
         var slides = [];
-        for (var copy = 0; copy < 3; copy++) {
+        for (var copy = 0; copy < 5; copy++) {
             AGENTS.forEach(function (a, ai) {
                 var li = mk('li', 'fPWskW_slide fPWskW_slideInactive', { 'aria-hidden': 'true' });
                 var fig = mk('figure', 'fPWskW_logoWrap');
                 var orb = mk('button', 'ae-orb', { type: 'button', 'aria-label': 'Play the ' + a.name + ' agent' });
-                var img = mk('img', '', { alt: '', draggable: 'false', loading: 'lazy', src: CDN + a.orb + '-p-500.webp' });
+                var img = mk('img', '', { alt: '', draggable: 'false', src: CDN + a.orb + '-p-500.webp' });
                 var play = mk('span', 'ae-orbPlay', { 'aria-hidden': 'true' });
                 play.innerHTML = PLAY;
                 orb.appendChild(img); orb.appendChild(play); fig.appendChild(orb); li.appendChild(fig);
@@ -6281,7 +6281,7 @@ void main(){
         host.appendChild(card);
 
         var audio, cors = true, ctx = null, analyser, gain, freq, fade = 0;
-        var playing = null, idx = N;
+        var playing = null, idx = 2 * N;
         function makeAudio() {
             audio = new Audio();
             if (cors) audio.crossOrigin = 'anonymous';
@@ -6381,6 +6381,7 @@ void main(){
             group.style.setProperty('--magnet-height', b.offsetHeight + 'px');
             group.style.setProperty('--magnet-opacity', '1');
         }
+        var labelTimer;
         function render() {
             var ai = ((idx % N) + N) % N, a = AGENTS[ai];
             track.style.setProperty('--active-index', idx);
@@ -6388,10 +6389,19 @@ void main(){
                 var on = i === idx;
                 li.className = 'fPWskW_slide ' + (on ? 'fPWskW_slideActive' : 'fPWskW_slideInactive');
                 li.setAttribute('aria-hidden', on ? 'false' : 'true');
-                li._label.className = (on ? 'xxs' : 'micro') + ' fPWskW_slideLabel';
                 li._orb.tabIndex = on ? 0 : -1;
             });
-            frameLabel.textContent = a.name;
+            // cross-fade the name while the agents slide
+            if (frameLabel._name !== a.name) {
+                var first = !frameLabel._name;
+                frameLabel._name = a.name;
+                clearTimeout(labelTimer);
+                if (first) frameLabel.textContent = a.name;
+                else {
+                    frameLabel.classList.add('is-swapping');
+                    labelTimer = setTimeout(function () { frameLabel.textContent = a.name; frameLabel.classList.remove('is-swapping'); }, 200);
+                }
+            }
             dots.forEach(function (d, i) {
                 d.className = 'fPWskW_dot' + (i === ai ? ' fPWskW_dotActive' : '');
                 d.setAttribute('aria-selected', i === ai ? 'true' : 'false');
@@ -6410,16 +6420,14 @@ void main(){
             idx = i;
             render();
         }
-        // keep the loop endless: after a move into the outer copies, jump back to the middle copy
+        // keep the loop endless: once a slide has settled, jump unseen to the same agent in the middle copy
         track.addEventListener('transitionend', function (e) {
-            if (e.target !== track) return;
-            if (idx < N || idx >= 2 * N) {
-                track.classList.add('fPWskW_trackJumping');
-                idx = idx < N ? idx + N : idx - N;
-                render();
-                void track.offsetWidth;
-                track.classList.remove('fPWskW_trackJumping');
-            }
+            if (e.target !== track || playing || (idx >= 2 * N && idx < 3 * N)) return;
+            track.classList.add('fPWskW_trackJumping');
+            idx = 2 * N + ((idx % N) + N) % N;
+            render();
+            void track.offsetWidth;
+            track.classList.remove('fPWskW_trackJumping');
         });
         // shortest way round to agent ai
         function goAgent(ai) {
@@ -6449,13 +6457,15 @@ void main(){
                 track.style.setProperty('--drag-offset', dx + 'px');
             }
         });
-        window.addEventListener('pointerup', function () {
+        function release() {
             if (startX === null) return;
             startX = null;
             track.classList.remove('fPWskW_trackDragging');
             track.style.setProperty('--drag-offset', '0px');
-            if (moved && Math.abs(dx) > 50) go(idx + (dx < 0 ? 1 : -1));
-        });
+            if (moved && Math.abs(dx) > 40) go(idx + (dx < 0 ? 1 : -1));
+        }
+        window.addEventListener('pointerup', release);
+        window.addEventListener('pointercancel', function () { dx = 0; release(); });
         slides.forEach(function (li, i) {
             li.addEventListener('click', function () {
                 if (moved) return;

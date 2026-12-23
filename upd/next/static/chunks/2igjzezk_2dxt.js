@@ -1463,46 +1463,35 @@
                 }, u)]
             }), (0,
             t.jsxs)("div", {
-                className: "srOnly",
-                children: [(0,
-                t.jsx)("p", {
-                    children: i
-                }), (0,
-                t.jsx)("ul", {
-                    children: l.filter(e => e.name).map(e => (0,
-                    t.jsx)("li", {
-                        children: e.description ? `${e.name}, ${e.description}` : e.name
-                    }, e.name))
-                })]
-            }), S ? (0,
-            t.jsxs)("div", {
-                className: j?.name ? n.default.powered : `${n.default.powered} ${n.default.poweredHidden}`,
-                "aria-hidden": !0,
+                className: n.default.powered,
                 children: [(0,
                 t.jsx)("p", {
                     className: `xs ${n.default.poweredLabel}`,
                     children: i
                 }), (0,
                 t.jsxs)("div", {
-                    className: `${n.default.caseStudy} ${n.default.rotate}`,
-                    children: [S.icon ? (0,
-                    t.jsx)(r.default, {
-                        src: S.icon,
-                        alt: "",
-                        width: 34,
-                        height: 34,
-                        className: n.default.caseStudyIcon
-                    }) : null, (0,
-                    t.jsxs)("p", {
-                        className: `xs ${n.default.caseStudyText}`,
-                        children: [S.name, " ", (0,
+                    className: "ae-heroCtas",
+                    children: [(0,
+                    t.jsxs)("a", {
+                        className: "_7gW-9W_button xxs ae-heroDemo",
+                        href: "mailto:Contact@aetherlabsai.com",
+                        children: [(0,
                         t.jsx)("span", {
-                            className: n.default.caseStudyMuted,
-                            children: S.description
+                            "aria-hidden": !0,
+                            className: "_7gW-9W_indicator"
+                        }), (0,
+                        t.jsx)("span", {
+                            className: "_7gW-9W_label",
+                            children: "Schedule a demo"
                         })]
+                    }), (0,
+                    t.jsx)("a", {
+                        className: "xxs ae-heroLogin",
+                        href: "https://app.aetherlabsai.com/sign-in",
+                        children: "Log in"
                     })]
-                }, u)]
-            }) : null]
+                })]
+            })]
         });
         return (0,
         t.jsx)("section", {

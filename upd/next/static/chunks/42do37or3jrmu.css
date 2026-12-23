@@ -7301,10 +7301,7 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
 .ae-orb {
     position: relative; width: 132px; aspect-ratio: 1; border-radius: 50%; padding: 0; border: 0;
     background: none; cursor: pointer; display: grid; place-items: center;
-    transition: width var(--motion-duration-medium) var(--motion-easing-out), transform .3s ease;
 }
-.fPWskW_slideInactive .ae-orb { width: 96px; }
-@media (max-width: 1023.98px) { .ae-orb { width: 92px; } .fPWskW_slideInactive .ae-orb { width: 72px; } }
 .ae-orb img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border-radius: 50%; pointer-events: none; }
 .ae-orbPlay {
     position: relative; z-index: 1; width: 40px; height: 40px; border-radius: 50%;
@@ -7319,16 +7316,6 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
 .ae-orb.is-playing .ae-pause { display: block; }
 .ae-heroCard .fPWskW_frameFooter .ae-frameHint { color: var(--color-text-secondary); margin: 0; }
 @media (prefers-reduced-motion: reduce) { .ae-heroCard { animation: none; } }
-
-/* hero card: let the neighbouring agents peek in at the edges */
-.ae-heroCard .fPWskW_track { --slide-w-inactive: 160px; }
-.ae-heroCard .fPWskW_slideInactive { width: 160px; }
-.ae-heroCard .fPWskW_slideInactive .fPWskW_logoWrap { width: 150px; }
-@media (max-width: 1023.98px) {
-    .ae-heroCard .fPWskW_track { --slide-w-inactive: 120px; }
-    .ae-heroCard .fPWskW_slideInactive { width: 120px; visibility: visible; }
-    .ae-heroCard .fPWskW_slideInactive .fPWskW_logoWrap { width: 110px; }
-}
 
 .ae-heroCard { pointer-events: auto; }
 
@@ -7348,3 +7335,78 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
     will-change: opacity, translate;
 }
 .ae-heroCard.is-gone { visibility: hidden; pointer-events: none; }
+
+/* card slider: every slide keeps one size and only transforms move, so nothing jumps while sliding */
+.ae-heroCard {
+    --ae-slide: .8s cubic-bezier(.45, .05, .15, 1);
+    --ae-frame: 292px; --ae-hole: 168px; --ae-orb: 132px; --ae-pitch: 226px;
+}
+.ae-heroCard .fPWskW_track {
+    --slide-w-active: var(--ae-pitch); --slide-w-inactive: var(--ae-pitch);
+    transition: transform var(--ae-slide); will-change: transform;
+}
+.ae-heroCard .fPWskW_slide {
+    width: var(--ae-pitch); padding: var(--space-6) 0 var(--space-12); gap: var(--space-12); visibility: visible;
+}
+.ae-heroCard .fPWskW_slide .fPWskW_logoWrap { width: 100%; height: var(--ae-hole); transition: none; }
+.ae-heroCard .fPWskW_frame { --frame-hole-w: calc(var(--ae-frame) - 12px); --frame-hole-h: var(--ae-hole); width: var(--ae-frame); }
+.ae-heroCard .fPWskW_frameLogoArea { width: calc(var(--ae-frame) - 12px); height: var(--ae-hole); }
+.ae-heroCard .fPWskW_frame .fPWskW_slideLabel { transition: opacity .2s ease; }
+.ae-heroCard .fPWskW_frame .is-swapping { opacity: 0; }
+.ae-orb { width: var(--ae-orb); transition: transform var(--ae-slide); }
+.fPWskW_slideInactive .ae-orb { transform: scale(.72); }
+.ae-heroCard .fPWskW_trackDragging, .ae-heroCard .fPWskW_trackJumping,
+.fPWskW_trackJumping .ae-orb, .fPWskW_trackJumping .ae-orbPlay { transition: none; }
+.ae-orbPlay .ae-play { width: 17px; height: 17px; }
+
+/* hero description and buttons */
+.S230Kq_powered { gap: var(--space-24, 24px); }
+.S230Kq_poweredLabel { max-width: 420px; text-wrap: pretty; }
+.ae-heroCtas { display: flex; flex-wrap: wrap; gap: var(--space-8, 8px); pointer-events: auto; }
+/* "Schedule a demo" is the navbar's own button; "Log in" fills softly from below */
+.ae-heroDemo, .ae-heroLogin { min-height: 44px; box-sizing: border-box; }
+.ae-heroDemo { transition: gap .16s, border-color .16s, transform .2s ease; }
+.ae-heroLogin {
+    position: relative; isolation: isolate; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; padding: 0 22px;
+    border-radius: var(--radius-90, 90px); background: #fafaf933; color: #fafaf9; text-decoration: none; white-space: nowrap;
+    backdrop-filter: blur(var(--layout-background-blur, 20px)); -webkit-backdrop-filter: blur(var(--layout-background-blur, 20px));
+    transition: color .35s ease, transform .2s ease;
+}
+.ae-heroLogin::before {
+    content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: #fafaf9;
+    transform: translateY(103%); transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+.ae-heroDemo:active, .ae-heroLogin:active { transform: scale(.97); }
+.ae-heroLogin:focus-visible { outline: 2px solid #fafaf9; outline-offset: 3px; }
+@media (hover: hover) {
+    .ae-heroLogin:hover { color: #111; }
+    .ae-heroLogin:hover::before { transform: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ae-heroLogin, .ae-heroLogin::before { transition: none; } }
+.S230Kq_heroInner:has(.ae-heroCard.is-gone) .ae-heroCtas { pointer-events: none; }
+@media (min-width: 1024px) { .S230Kq_heroInner:has(.ae-heroCard.is-gone) .ae-heroCtas { visibility: hidden; } }
+
+/* phone and tablet: bigger headline, wider card, more air */
+@media (max-width: 1023.98px) {
+    .S230Kq_heroInner { gap: 64px; padding-block: 136px 88px; }
+    .S230Kq_heroCopy { gap: 28px; }
+    .S230Kq_heroTitle { font-size: clamp(38px, 12vw, 60px); line-height: 1.08; white-space: normal; }
+    .S230Kq_heroTitle > p { max-width: 6.4em; min-height: 2.16em; }
+    .ae-heroCard {
+        --ae-frame: 236px; --ae-hole: 156px; --ae-orb: 116px; --ae-pitch: 166px;
+        width: 100%; max-width: 480px; height: 430px; padding: 32px 0;
+    }
+    .ae-heroCard .fPWskW_gradientLeft, .ae-heroCard .fPWskW_gradientRight { display: block; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .ae-heroCard .fPWskW_track, .ae-orb, .ae-heroCard .fPWskW_frame .fPWskW_slideLabel { transition: none; }
+}
+/* overlap by a pixel so a clipped orb never shows as a hairline at the edge */
+.ae-heroCard .fPWskW_gradientLeft { left: -1px; }
+.ae-heroCard .fPWskW_gradientRight { right: -1px; }
+.ae-heroCard .fPWskW_viewport::before, .ae-heroCard .fPWskW_viewport::after {
+    content: ''; position: absolute; z-index: 2; top: 0; bottom: 0; width: 2px; background: var(--color-background-primary); pointer-events: none;
+}
+.ae-heroCard .fPWskW_viewport::before { left: -1px; }
+.ae-heroCard .fPWskW_viewport::after { right: -1px; }
