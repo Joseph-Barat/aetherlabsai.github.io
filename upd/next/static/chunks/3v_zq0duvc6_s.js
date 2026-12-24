@@ -6489,13 +6489,13 @@ void main(){
     })(0);
 })();
 
-/* AetherLabs picture gallery beside "Call Analytics Dashboard" (stand-in pictures: set `src` to use a real one) */
+/* AetherLabs picture gallery beside "Call Analytics Dashboard" */
 (function () {
     var SLIDES = [
-        { title: 'Picture 1', text: 'Coming soon', src: '' },
-        { title: 'Picture 2', text: 'Coming soon', src: '' },
-        { title: 'Picture 3', text: 'Coming soon', src: '' },
-        { title: 'Picture 4', text: 'Coming soon', src: '' }
+        { title: 'Overview', text: 'Your main dashboard', src: '/upd/images/gallery/overview.webp', icon: '<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>' },
+        { title: 'Calls', text: 'Every call in one list', src: '/upd/images/gallery/calls.webp', icon: '<path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/>' },
+        { title: 'Appointments', text: 'Bookings from your calls', src: '/upd/images/gallery/appointments.webp', icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 16l2 2 4-4"/>' },
+        { title: 'Analytics', text: 'How your calls perform', src: '/upd/images/gallery/analytics.webp', icon: '<path d="M3 3v16a2 2 0 0 0 2 2h16M8 17v-3M13 17V6M18 17v-7"/>' }
     ];
     var ARROW = '<svg class="HdsHZq_icon" viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M2 8h12M9.5 3.5 14 8l-4.5 4.5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg>';
     function owned(el) {
@@ -6514,11 +6514,11 @@ void main(){
         var gallery = mk('div', 'OGV4na_gallery ae-gallery', { role: 'group', 'aria-roledescription': 'carousel', 'aria-label': 'Call analytics pictures' });
         var slots = SLIDES.map(function (s, i) {
             var slot = mk('div', 'OGV4na_slot'), card = mk('article', 'VS-MIG_card');
-            var pic = s.src ? mk('img', 'VS-MIG_image', { src: s.src, alt: '', loading: 'lazy', draggable: 'false' }) : mk('div', 'VS-MIG_image ae-standin', { 'data-tone': i % 4 });
+            var pic = s.src ? mk('img', 'VS-MIG_image', { src: s.src, alt: 'AetherLabs web app, ' + s.title + ' page', loading: 'lazy', draggable: 'false' }) : mk('div', 'VS-MIG_image ae-standin', { 'data-tone': i % 4 });
             card.appendChild(pic);
             var inner = mk('div', 'VS-MIG_inner'), wrap = mk('div', 'VS-MIG_caseCardWrap');
             var label = mk('div', 'mj4ICG_card VS-MIG_caseCardStatic', { 'data-theme': 'light' });
-            label.innerHTML = '<div class="mj4ICG_row"><div class="mj4ICG_logo"><img class="mj4ICG_logoImage" src="/upd/favicon.svg" alt=""></div><div class="mj4ICG_text"><p class="micro mj4ICG_title"></p><p class="micro mj4ICG_description"></p></div></div>';
+            label.innerHTML = '<div class="mj4ICG_row"><div class="mj4ICG_logo"><svg class="ae-pageicon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + s.icon + '</svg></div><div class="mj4ICG_text"><p class="micro mj4ICG_title"></p><p class="micro mj4ICG_description"></p></div></div>';
             label.querySelector('.mj4ICG_title').textContent = s.title;
             label.querySelector('.mj4ICG_description').textContent = s.text;
             wrap.appendChild(label); inner.appendChild(wrap); card.appendChild(inner); slot.appendChild(card);
@@ -6577,6 +6577,61 @@ void main(){
             });
             return box;
         }
+        // drag with the mouse: right = next picture, left = previous one
+        var drag = null, moved = false;
+        gallery.addEventListener('pointerdown', function (e) {
+            moved = false;
+            if (e.button || !e.isPrimary || (!wide.matches && e.pointerType !== 'mouse')) return;
+            if (wide.matches) settle();
+            drag = { id: e.pointerId, x: e.clientX, left: gallery.scrollLeft, wide: wide.matches, slot: slots[front] };
+        });
+        gallery.addEventListener('pointermove', function (e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            var dx = e.clientX - drag.x;
+            if (!moved) {
+                if (Math.abs(dx) <= 8) return;
+                moved = true;
+                drag.left = gallery.scrollLeft;
+                gallery.setPointerCapture(drag.id);
+                gallery.dataset.dragging = 'true';
+            }
+            if (drag.wide) drag.slot.style.right = -(dx > 0 ? dx : dx / 4) + 'px';
+            else gallery.scrollLeft = drag.left - dx;
+        });
+        // slide to a picture by hand; the browser's own smooth scroll can stop halfway after a mouse drag
+        function glide(to) {
+            var from = gallery.scrollLeft, t0 = performance.now();
+            (function tick() {
+                if (drag && moved) return;
+                var p = Math.min(1, (performance.now() - t0) / 350);
+                gallery.scrollLeft = from + (to - from) * (1 - Math.pow(1 - p, 3));
+                if (p < 1) requestAnimationFrame(tick); else delete gallery.dataset.dragging;
+            })();
+        }
+        function drop(e) {
+            if (!drag || e.pointerId !== drag.id) return;
+            var d = drag, dx = e.type === 'pointerup' ? e.clientX - d.x : 0;
+            drag = null;
+            if (!moved) return;
+            if (d.wide) {
+                void gallery.offsetWidth;
+                delete gallery.dataset.dragging;
+                d.slot.style.right = '';
+                if (wide.matches && Math.abs(dx) >= 50) step(dx > 0 ? 1 : -1);
+            } else {
+                var w = slots[1].offsetLeft - slots[0].offsetLeft, from = Math.round(d.left / w);
+                var to = Math.abs(dx) >= 50 ? from + (dx < 0 ? 1 : -1) : from;
+                to = Math.max(0, Math.min(n - 1, to)) * w;
+                glide(to);
+                
+            }
+        }
+        gallery.addEventListener('pointerup', drop);
+        gallery.addEventListener('pointercancel', drop);
+        // letting go after a drag must not also count as a click
+        gallery.addEventListener('click', function (e) {
+            if (moved) { moved = false; e.stopPropagation(); e.preventDefault(); }
+        }, true);
         content.insertBefore(nav('OGV4na_nav'), content.firstChild);
         layout.appendChild(gallery);
         layout.appendChild(nav('OGV4na_navMobile'));

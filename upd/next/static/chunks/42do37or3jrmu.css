@@ -7445,8 +7445,16 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
 .ae-standin[data-tone="1"] { background: radial-gradient(90% 90% at 80% 10%, #7fa6c4 0%, #7fa6c400 70%), linear-gradient(200deg, #3c5a78, #16202e); }
 .ae-standin[data-tone="2"] { background: radial-gradient(90% 90% at 25% 85%, #8a7f3c 0%, #8a7f3c00 70%), linear-gradient(160deg, #3c4d60, #1c2416); }
 .ae-standin[data-tone="3"] { background: radial-gradient(90% 90% at 75% 80%, #2f6fd0 0%, #2f6fd000 70%), linear-gradient(180deg, #0b2149, #0040a8); }
-.ae-gallery .mj4ICG_logoImage { filter: none; width: 100%; height: 100%; max-width: none; max-height: none; }
+.ae-gallery .mj4ICG_logo { background: #0040a8; color: #fff; }
+.ae-gallery .ae-pageicon { width: 24px; height: 24px; }
 .ae-gallery .OGV4na_slot { min-width: 0; }
+.ae-gallery, .ae-gallery .OGV4na_slot[data-pos=current] { cursor: grab; }
+.ae-gallery[data-dragging], .ae-gallery[data-dragging] .OGV4na_slot { cursor: grabbing; }
+.ae-gallery[data-dragging] { scroll-snap-type: none; }
+.ae-gallery[data-dragging] .OGV4na_slot[data-pos=current] { transition: none; }
+/* the two tall pictures show their top edge */
+.ae-gallery .VS-MIG_image[src$="overview.webp"] { object-position: 50% 0; }
+.ae-gallery .VS-MIG_image[src$="calls.webp"] { object-position: 50% 28%; }
 .aed-chart:has(.is-one) .aed-legend { visibility: hidden; }
 
 /*AE-DASH-START*/
