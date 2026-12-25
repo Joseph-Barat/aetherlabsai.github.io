@@ -7457,6 +7457,22 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
 .ae-gallery .VS-MIG_image[src$="calls.webp"] { object-position: 50% 28%; }
 .aed-chart:has(.is-one) .aed-legend { visibility: hidden; }
 
+/* Footer: the hover slides the text without taking space, so long links never wrap or jump */
+.pru1la_footer .pru1la_link:hover, .pru1la_footer .pru1la_link:focus-visible { gap: 0; }
+.pru1la_footer .pru1la_link .pru1la_dot, .pru1la_footer .pru1la_link:hover .pru1la_dot, .pru1la_footer .pru1la_link:focus-visible .pru1la_dot { width: 0; }
+.pru1la_footer .pru1la_linkLabel { transition: transform .16s; }
+@media (hover: hover) { .pru1la_footer .pru1la_link:hover .pru1la_linkLabel { transform: translateX(16px); } }
+.pru1la_footer .pru1la_link:focus-visible .pru1la_linkLabel { transform: translateX(16px); }
+@media (min-width: 1024px) {
+    .pru1la_footer .pru1la_columns { grid-template-columns: 145px 165px 115px 205px 85px; column-gap: 32px; }
+    .pru1la_footer .pru1la_linkLabel { white-space: nowrap; }
+}
+/* Footer contact box, in place of the newsletter form */
+.ae-footmail { color: var(--color-text-primary); text-decoration: none; }
+.ae-footmail svg { flex-shrink: 0; transition: transform .16s; }
+.ae-footmail:hover, .ae-footmail:focus-visible { border-color: var(--color-border-secondary); outline: none; }
+.ae-footmail:hover svg { transform: translateX(3px); }
+
 /*AE-DASH-START*/
 /* Interactive dashboard demo (big box) and features box, above the three cards */
 .aed-dashRow { display: grid; gap: var(--space-8, 8px); opacity: 0; transform: translateY(96px); transition: opacity .8s cubic-bezier(.23, 1, .32, 1), transform .8s cubic-bezier(.23, 1, .32, 1); }
