@@ -7216,34 +7216,32 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
 
 /* Log in link next to Book a demo */
 .HGB-Fa_ctaSlot { gap: var(--space-8); }
-.HGB-Fa_ctaSlot .HGB-Fa_loginLink {
-    border-radius: 6px;
-    background-color: transparent;
-    box-shadow: none;
-    transition: background-color var(--motion-duration-quick) ease, box-shadow var(--motion-duration-quick) ease, color .16s;
+/* the navbar's "Log in" is the hero's "Log in": glass pill that fills softly from below */
+.HGB-Fa_loginPill { display: inline-flex; align-self: stretch; }
+.HGB-Fa_header .HGB-Fa_ctaSlot .HGB-Fa_loginLink {
+    --ae-loginFill: #fafaf9; --ae-loginOn: #111;
+    position: relative; isolation: isolate; overflow: hidden;
+    display: inline-flex; align-items: center; justify-content: center; height: auto; padding: 0 22px;
+    border-radius: var(--radius-90, 90px); background: #fafaf933; color: #fafaf9; box-shadow: none; white-space: nowrap;
+    backdrop-filter: blur(var(--layout-background-blur, 20px)); -webkit-backdrop-filter: blur(var(--layout-background-blur, 20px));
+    transition: color .35s ease, background-color .35s ease, transform .2s ease;
 }
-.HGB-Fa_header .HGB-Fa_ctaSlot .HGB-Fa_loginLink:hover,
-.HGB-Fa_header .HGB-Fa_ctaSlot .HGB-Fa_loginLink:focus-visible {
-    background-color: #fafaf938;
-    box-shadow: inset 0 0 0 1px #fafaf91f;
+/* over light sections the same pill turns dark-on-light so it stays readable */
+.HGB-Fa_header[data-theme=light] .HGB-Fa_ctaSlot .HGB-Fa_loginLink {
+    --ae-loginFill: #111; --ae-loginOn: #fafaf9;
+    background: #11111114; color: #111;
 }
-.HGB-Fa_header[data-theme=light] .HGB-Fa_ctaSlot .HGB-Fa_loginLink:hover,
-.HGB-Fa_header[data-theme=light] .HGB-Fa_ctaSlot .HGB-Fa_loginLink:focus-visible {
-    background-color: var(--color-background-primary);
-    box-shadow: 0 0 0 1px #1111110f, 0 1px 3px #11111414;
+.HGB-Fa_ctaSlot .HGB-Fa_loginLink::before {
+    content: ''; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--ae-loginFill);
+    transform: translateY(103%); transition: transform .5s cubic-bezier(.22, 1, .36, 1);
 }
-
-/* Log in sits in its own panel, matching the nav bar */
-.HGB-Fa_loginPill {
-    padding: var(--space-4);
-    background-color: var(--color-header-primary);
-    backdrop-filter: blur(var(--layout-background-blur));
-    -webkit-backdrop-filter: blur(var(--layout-background-blur));
-    border-radius: var(--radius-5);
-    align-items: center;
-    display: inline-flex;
-    transition: background-color var(--motion-duration-theme) var(--motion-easing-standard);
+.HGB-Fa_ctaSlot .HGB-Fa_loginLink:active { transform: scale(.97); }
+.HGB-Fa_ctaSlot .HGB-Fa_loginLink:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+@media (hover: hover) {
+    .HGB-Fa_header .HGB-Fa_ctaSlot .HGB-Fa_loginLink:hover { color: var(--ae-loginOn); }
+    .HGB-Fa_ctaSlot .HGB-Fa_loginLink:hover::before { transform: none; }
 }
+@media (prefers-reduced-motion: reduce) { .HGB-Fa_header .HGB-Fa_ctaSlot .HGB-Fa_loginLink, .HGB-Fa_ctaSlot .HGB-Fa_loginLink::before { transition: none; } }
 
 /* AetherLabs revenue chart card */
 .ae-chartCard {
@@ -7380,6 +7378,25 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
 @media (prefers-reduced-motion: reduce) { .ae-heroLogin, .ae-heroLogin::before { transition: none; } }
 .S230Kq_heroInner:has(.ae-heroCard.is-gone) .ae-heroCtas { pointer-events: none; }
 @media (min-width: 1024px) { .S230Kq_heroInner:has(.ae-heroCard.is-gone) .ae-heroCtas { visibility: hidden; } }
+
+/* "ask an AI about us" icons under the hero buttons */
+.ae-heroAsk { display: flex; gap: 8px; margin: -8px 0 0 -10px; pointer-events: auto; }
+.ae-askLink {
+    display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px;
+    color: #fafaf9; text-decoration: none; transition: background-color .2s ease, transform .2s ease;
+}
+.ae-askIcon { width: 20px; height: 20px; background: currentColor; -webkit-mask: var(--ae-ai) center / contain no-repeat; mask: var(--ae-ai) center / contain no-repeat; }
+.ae-askIcon[data-ai=claude] { --ae-ai: url(/upd/images/ai/claude.svg); }
+.ae-askIcon[data-ai=chatgpt] { --ae-ai: url(/upd/images/ai/chatgpt.svg); }
+.ae-askIcon[data-ai=grok] { --ae-ai: url(/upd/images/ai/grok.svg); }
+.ae-askIcon[data-ai=perplexity] { --ae-ai: url(/upd/images/ai/perplexity.svg); }
+.ae-askLink:active { transform: scale(.94); }
+.ae-askLink:focus-visible { outline: 2px solid #fafaf9; outline-offset: 2px; }
+@media (hover: hover) { .ae-askLink:hover { background: #fafaf933; } }
+@media (max-width: 1023.98px) { .ae-heroAsk { gap: 4px; margin-left: -12px; } .ae-askLink { width: 44px; height: 44px; } }
+@media (prefers-reduced-motion: reduce) { .ae-askLink { transition: none; } }
+.S230Kq_heroInner:has(.ae-heroCard.is-gone) .ae-heroAsk { pointer-events: none; }
+@media (min-width: 1024px) { .S230Kq_heroInner:has(.ae-heroCard.is-gone) .ae-heroAsk { visibility: hidden; } }
 
 /* phone and tablet: bigger headline, wider card, more air */
 @media (max-width: 1023.98px) {

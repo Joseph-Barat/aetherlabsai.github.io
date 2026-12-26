@@ -1490,6 +1490,26 @@
                         href: "https://app.aetherlabsai.com/sign-in",
                         children: "Log in"
                     })]
+                }), (0,
+                t.jsx)("div", {
+                    className: "ae-heroAsk",
+                    role: "group",
+                    "aria-label": "Ask an AI assistant about AetherLabs",
+                    children: [["claude", "Claude", "https://claude.ai/new?q=Read%20this%20page%3A%20https%3A%2F%2Faetherlabsai.com%2F%0A%0AIn%20a%20few%20sentences%2C%20tell%20me%20what%20AetherLabs%20does%2C%20who%20it%20is%20for%2C%20and%20how%20its%20AI%20voice%20agents%20could%20help%20my%20business."], ["chatgpt", "ChatGPT", "https://chatgpt.com/?hints=search&q=Read%20this%20page%3A%20https%3A%2F%2Faetherlabsai.com%2F%0A%0AIn%20a%20few%20sentences%2C%20tell%20me%20what%20AetherLabs%20does%2C%20who%20it%20is%20for%2C%20and%20how%20its%20AI%20voice%20agents%20could%20help%20my%20business."], ["grok", "Grok", "https://grok.com/?q=Read%20this%20page%3A%20https%3A%2F%2Faetherlabsai.com%2F%0A%0AIn%20a%20few%20sentences%2C%20tell%20me%20what%20AetherLabs%20does%2C%20who%20it%20is%20for%2C%20and%20how%20its%20AI%20voice%20agents%20could%20help%20my%20business."], ["perplexity", "Perplexity", "https://www.perplexity.ai/search?q=Read%20this%20page%3A%20https%3A%2F%2Faetherlabsai.com%2F%0A%0AIn%20a%20few%20sentences%2C%20tell%20me%20what%20AetherLabs%20does%2C%20who%20it%20is%20for%2C%20and%20how%20its%20AI%20voice%20agents%20could%20help%20my%20business."]].map( ([e,r,a]) => (0,
+                    t.jsx)("a", {
+                        className: "ae-askLink",
+                        href: a,
+                        target: "_blank",
+                        rel: "noopener",
+                        title: `Ask ${r} about AetherLabs`,
+                        "aria-label": `Ask ${r} about AetherLabs`,
+                        children: (0,
+                        t.jsx)("span", {
+                            "aria-hidden": !0,
+                            className: "ae-askIcon",
+                            "data-ai": e
+                        })
+                    }, e))
                 })]
             })]
         });
