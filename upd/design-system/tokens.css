@@ -1,0 +1,38 @@
+:root {
+  /* Core colors */
+  --blue: #0040A8;
+  --ink: #111111;
+  --background: #FAFAF9;
+  --panel: #F3F3F1;
+  /* Support colors */
+  --dark-card: #282827;
+  --text: #111111;
+  --text-support: rgba(17, 17, 17, .6);
+  --text-on-dark: #FAFAF9;
+  --text-on-dark-support: rgba(250, 250, 249, .6);
+  --text-success: #236758;
+  --border: #DFDFDC;
+  --border-hover: #8D8D8C;
+  --glass: rgba(222, 222, 222, .4);
+  --blue-panel: linear-gradient(160deg, #1B3561 0%, #0E1D3A 55%, #0A1428 100%);
+  /* Dashboard and charts only */
+  --chart-blue: #3B82F6;
+  --chart-purple: #A855F7;
+  --chart-orange: #F97316;
+  --chart-yellow: #EAB308;
+  --chart-green: #10B981;
+  /* Type */
+  --font: Inter, Arial, sans-serif;
+  /* Corners */
+  --radius-menu: 5px;
+  --radius-card: 10px;
+  --radius-panel: 20px;
+  --radius-float: 40px;
+  --radius-pill: 90px;
+  /* Motion */
+  --ease-main: cubic-bezier(.23, 1, .32, 1);
+  --ease-standard: cubic-bezier(.4, 0, .2, 1);
+  --ease-slide: cubic-bezier(.45, .05, .15, 1);
+  --ease-glide: cubic-bezier(.2, .9, .3, 1); /* cards and camera moves in video: fast start, long gentle ending */
+  --ease-fill: cubic-bezier(.22, 1, .36, 1);
+}

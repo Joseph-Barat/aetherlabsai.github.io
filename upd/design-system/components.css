@@ -1,0 +1,130 @@
+/* AetherLabs components. Load tokens.css first, then this file. Add components.js for the menu, tabs, switch and expanding list. */
+[class^="al-"], [class^="al-"] *, [class^="al-"] *::before { box-sizing: border-box; }
+.al-logo, .al-icon, .al-btn, .al-menu, .al-tabs, .al-contact, .al-heading, .al-card, .al-bullet, .al-stat, .al-label, .al-picture, .al-expand, .al-panel { font-family: var(--font); font-weight: 400; font-size: 14px; line-height: 18px; letter-spacing: -.011em; }
+[class^="al-"] :where(p, h2, h3, ul, li) { margin: 0; padding: 0; list-style: none; font: inherit; letter-spacing: inherit; color: inherit; }
+[class^="al-"] :where(button) { appearance: none; border: 0; background: none; color: inherit; font: inherit; letter-spacing: inherit; cursor: pointer; }
+[class^="al-"]:focus-visible, [class^="al-"] :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
+
+/* Brand */
+.al-logo { display: block; width: 200px; height: auto; }
+.al-icon { display: block; width: 48px; height: 48px; }
+
+/* Button: main, quiet, glass. Add is-hover to show the hover look in a still picture or video */
+.al-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0; min-height: 48px; padding: 14px 20px; border: 1px solid transparent; border-radius: var(--radius-pill); background: var(--ink); color: var(--text-on-dark); text-decoration: none; white-space: nowrap; cursor: pointer; transition: gap .16s, border-color .16s; }
+.al-btn::before { content: ""; width: 3px; height: 3px; background: var(--blue); transform: scale(0); transition: transform .16s; }
+.al-btn:hover, .al-btn.is-hover { gap: 8px; }
+.al-btn:hover::before, .al-btn.is-hover::before { transform: none; }
+.al-btn.quiet { background: var(--background); color: var(--ink); border-color: var(--border); }
+.al-btn.quiet:hover, .al-btn.quiet.is-hover { border-color: var(--border-hover); }
+.al-btn.glass { position: relative; isolation: isolate; overflow: hidden; gap: 0; background: rgba(250, 250, 249, .2); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); transition: color .35s; }
+.al-btn.glass::before { position: absolute; inset: -1px; z-index: -1; width: auto; height: auto; border-radius: inherit; background: var(--background); transform: translateY(103%); transition: transform .5s var(--ease-fill); }
+.al-btn.glass:hover, .al-btn.glass.is-hover { color: var(--ink); }
+.al-btn.glass:hover::before, .al-btn.glass.is-hover::before { transform: none; }
+
+/* Menu and tabs. The <b> is the sliding highlight, moved by components.js */
+.al-menu, .al-tabs { position: relative; display: inline-flex; max-width: 100%; padding: 4px; }
+.al-menu { border-radius: var(--radius-menu); background: var(--glass); -webkit-backdrop-filter: blur(30px); backdrop-filter: blur(30px); color: var(--ink); }
+.al-menu.on-photo { color: var(--text-on-dark); }
+.al-menu button, .al-tabs button { position: relative; padding: 10px 14px; white-space: nowrap; }
+.al-menu > b, .al-tabs > b { position: absolute; top: 4px; bottom: 4px; left: 0; width: 0; border-radius: 6px; background: var(--background); transition: left .35s var(--ease-main), width .35s var(--ease-main); }
+.al-menu.on-photo > b { background: rgba(250, 250, 249, .22); }
+.al-tabs { border-radius: var(--radius-pill); background: var(--panel); }
+.al-tabs button { padding: 16px 20px; color: var(--border-hover); transition: color .16s; }
+.al-tabs button[aria-pressed=true] { color: var(--text-on-dark); }
+.al-tabs > b { border-radius: var(--radius-pill); background: var(--ink); transition: left .32s var(--ease-standard), width .32s var(--ease-standard); }
+
+/* Contact box */
+.al-contact { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; max-width: 330px; padding: 6px 8px 6px 14px; border: 1px solid var(--border); border-radius: var(--radius-card); background: var(--background); color: var(--ink); text-decoration: none; transition: border-color .16s; }
+.al-contact svg { flex: none; width: 32px; height: 32px; transition: transform .16s; }
+.al-contact:hover, .al-contact.is-hover { border-color: var(--border-hover); }
+.al-contact:hover svg, .al-contact.is-hover svg { transform: translateX(3px); }
+
+/* Text blocks */
+.al-heading { display: grid; gap: 20px; max-width: 760px; color: var(--ink); }
+.al-heading h2 { font-size: 48px; line-height: 55px; letter-spacing: -.025em; text-wrap: balance; }
+.al-heading p { font-size: 16px; line-height: 22px; color: var(--text-support); }
+.al-bullet { position: relative; padding-left: 16px; color: var(--ink); }
+.al-bullet::before { content: ""; position: absolute; left: 0; top: 6px; width: 6px; height: 6px; background: var(--blue); }
+.al-bullet p + p { margin-top: 6px; color: var(--text-support); }
+.al-stat { color: var(--ink); }
+.al-stat strong { display: block; font-weight: 300; font-size: 90px; line-height: 90px; }
+.al-stat span { display: block; margin-top: 12px; color: var(--text-support); }
+
+/* Cards: light, ink, blue */
+.al-card { display: flex; flex-direction: column; justify-content: space-between; gap: 64px; min-height: 260px; padding: 24px; border-radius: var(--radius-card); background: var(--panel); color: var(--ink); }
+.al-card h3 { font-size: 24px; line-height: 28px; letter-spacing: -.025em; }
+.al-card h3 + p { margin-top: 12px; opacity: .6; }
+.al-card.ink { background: var(--ink); color: var(--text-on-dark); }
+.al-card.blue { background: var(--blue-panel); color: var(--text-on-dark); }
+
+/* Label card, and a picture that carries one */
+.al-label { display: inline-flex; align-items: center; gap: 14px; padding: 6px 48px 6px 6px; border-radius: var(--radius-menu); background: var(--background); color: var(--ink); }
+.al-label img { display: block; width: 48px; height: 48px; }
+.al-label span { display: block; margin-top: 4px; color: var(--text-support); }
+.al-picture { position: relative; overflow: hidden; aspect-ratio: 4 / 3; border-radius: var(--radius-card); }
+.al-picture > img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: 50% 0; }
+.al-picture .al-label { position: absolute; top: 24px; right: 24px; }
+
+/* Expanding list */
+.al-expand { color: var(--ink); }
+.al-expand > button { position: relative; display: block; width: 100%; padding: 13px 0; border-top: 1px solid var(--border); text-align: left; transition: opacity .2s, padding .35s var(--ease-main); }
+.al-expand > button::before { content: ""; position: absolute; left: 0; top: 19px; width: 7px; height: 7px; background: var(--blue); transform: scale(0); transition: transform .35s var(--ease-main); }
+.al-expand > button > span { display: grid; grid-template-rows: 0fr; color: var(--text-support); transition: grid-template-rows .35s var(--ease-main); }
+.al-expand > button > span > span { overflow: hidden; min-height: 0; }
+.al-expand > [aria-expanded=true] { padding-left: 18px; }
+.al-expand > [aria-expanded=true]::before { transform: none; }
+.al-expand > [aria-expanded=true] > span { grid-template-rows: 1fr; }
+.al-expand:has([aria-expanded=true]) > [aria-expanded=false] { opacity: .45; }
+
+/* Soft panel with a line pattern */
+.al-panel { position: relative; display: grid; place-items: center; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius-card); background: center / cover; }
+.al-panel > img { position: absolute; inset: 0; width: 100%; height: 100%; }
+.al-panel > .al-label { position: relative; padding-right: 20px; }
+
+/* Dot grid for any size. Always fits a whole number of dots, so every edge has the same space */
+.al-dots { position: absolute; inset: 0; opacity: .35; background: radial-gradient(circle, #FAFAF9 1px, transparent 1.4px) 0 0 / 14px 14px round; -webkit-mask-image: radial-gradient(42% 48% at 50% 50%, #0000 55%, #000); mask-image: radial-gradient(42% 48% at 50% 50%, #0000 55%, #000); pointer-events: none; }
+
+/* Dashboard pieces. Dark by default, data-mode="light" for light */
+.al-dash { --bg: #111; --card: #171717; --fg: #f5f5f5; --mut: #a1a1a1; --line: #272727; --soft: #222; --other: #737373; --green: #34d399; --blue-text: #60a5fa; --amber: #fbbf24; font: 400 12.5px/1.35 var(--font); letter-spacing: 0; color: var(--fg); }
+.al-dash[data-mode=light] { --bg: #fcfcfc; --card: #fff; --fg: #171717; --mut: #6b6b6b; --line: #ebebeb; --soft: #f2f2f2; --other: #c4c4c4; --green: #047857; --blue-text: #1d4ed8; --amber: #b45309; }
+.al-dash small { font-size: 11px; color: var(--mut); }
+.al-dash [data-c=b] { background: var(--chart-blue); } .al-dash [data-c=q] { background: var(--chart-purple); } .al-dash [data-c=f] { background: var(--chart-orange); } .al-dash [data-c=t] { background: var(--chart-yellow); } .al-dash [data-c=o] { background: var(--other); }
+.al-kpis, .al-box { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.al-kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.al-kpis > div { padding: 11px 13px; }
+.al-kpis > div + div { border-left: 1px solid var(--line); }
+.al-kpis span { display: block; font-size: 11.5px; color: var(--mut); }
+.al-kpis b { display: block; color: inherit; margin: 4px 0 3px; font-weight: 600; font-size: 21px; line-height: 1.15; letter-spacing: -.02em; font-variant-numeric: tabular-nums; }
+.al-seg { display: inline-flex; padding: 2px; border-radius: 8px; background: var(--soft); }
+.al-seg button { height: 24px; padding: 0 9px; border-radius: 6px; font-weight: 500; font-size: 11.5px; color: var(--mut); transition: color .15s, background .15s; }
+.al-seg button:hover { color: var(--fg); }
+.al-seg button[aria-pressed=true] { background: var(--bg); color: var(--fg); box-shadow: 0 0 0 1px var(--line); }
+.al-badge { display: inline-block; padding: 2px 7px; border-radius: 6px; font-weight: 500; font-size: 11px; line-height: 1.3; white-space: nowrap; background: var(--soft); color: var(--mut); box-shadow: inset 0 0 0 1px var(--line); }
+.al-badge[data-tone=green] { background: #10b9811a; color: var(--green); box-shadow: inset 0 0 0 1px #10b98140; }
+.al-badge[data-tone=blue] { background: #3b82f61a; color: var(--blue-text); box-shadow: inset 0 0 0 1px #3b82f640; }
+.al-badge[data-tone=amber] { background: #f59e0b1a; color: var(--amber); box-shadow: inset 0 0 0 1px #f59e0b40; }
+.al-box { padding: 12px 14px; }
+.al-box > p { font-weight: 500; }
+.al-bars { display: flex; align-items: flex-end; gap: 6px; height: 150px; margin-top: 16px; border-bottom: 1px solid var(--line); }
+.al-bars > div { flex: 1; display: flex; flex-direction: column; max-width: 30px; margin: auto auto 0; overflow: hidden; border-radius: 3px 3px 0 0; transform-origin: bottom; }
+.al-bars i { flex-basis: 0; min-height: 0; }
+.al-bars.is-grow > div { animation: al-grow .6s var(--ease-main) both; animation-delay: calc(var(--i) * 12ms); }
+@keyframes al-grow { from { transform: scaleY(0); } }
+.al-legend { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 10px; }
+.al-legend span { display: inline-flex; align-items: center; gap: 5px; padding: 3px 8px; border-radius: 99px; background: var(--soft); font-size: 10.5px; color: var(--mut); }
+.al-legend i { flex: none; width: 7px; height: 7px; border-radius: 50%; }
+.al-calls { overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+.al-calls > div { display: grid; grid-template-columns: 120px minmax(0, 1fr) 44px 134px; align-items: center; gap: 8px; min-height: 39px; padding: 0 14px; font-size: 11.5px; white-space: nowrap; }
+.al-calls > div + div { border-top: 1px solid var(--line); }
+.al-calls > div:first-child, .al-calls .reason { color: var(--mut); }
+.al-calls .reason { overflow: hidden; text-overflow: ellipsis; }
+.al-calls b { color: inherit; font-weight: 500; font-variant-numeric: tabular-nums; }
+
+@media (max-width: 700px) {
+  .al-heading h2 { font-size: 36px; line-height: 40px; }
+  .al-picture .al-label { top: 12px; right: 12px; }
+  .al-tabs button { padding: 14px 12px; }
+  .al-calls > div { grid-template-columns: minmax(0, 1fr) auto; }
+  .al-calls > div > :nth-child(2), .al-calls > div > :nth-child(3) { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { [class^="al-"], [class^="al-"] *, [class^="al-"]::before { transition: none !important; animation: none !important; } }
