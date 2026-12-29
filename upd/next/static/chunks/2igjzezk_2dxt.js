@@ -1597,7 +1597,11 @@
                                 }), (0,
                                 t.jsxs)("div", {
                                     className: n.default.statText,
-                                    children: [(0,
+                                    children: [e.unit ? (0,
+                                    t.jsx)("p", {
+                                        className: "s ae-statUnit",
+                                        children: e.unit
+                                    }) : null, (0,
                                     t.jsx)("p", {
                                         className: `xs ${n.default.statLabel}`,
                                         children: e.label

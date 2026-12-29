@@ -7638,3 +7638,13 @@ html body h2, html body h2 * { letter-spacing: -0.025em !important; }
 @media (prefers-reduced-motion: reduce) { .aed-dashRow, .aed-dashRow *, .aed-dashRow *::before { animation: none !important; transition: none !important; } .aed-dashRow { opacity: 1; transform: none; } }
 @container (min-width: 560.1px) { .aed-legend { display: none; } }
 /*AE-DASH-END*/
+
+/* a two-word result ("Week 1") stays on one line */
+.VyIsOa_featureValue.ae-longValue { white-space: nowrap; font-size: calc(var(--title-xxl-font-size) * .9); }
+
+/* hero stats: the unit under the big number ("30+" / "Languages") */
+.ae-statUnit { margin: 0 0 var(--space-12, 12px); color: var(--color-text-primary); }
+
+/* "Capture Every Opportunity": 10% larger than the standard large title */
+.S230Kq_outroTitle { font-size: calc(var(--title-l-font-size) * 1.1); line-height: 1.15; }
+@media (min-width: 1024px) { .S230Kq_outroTitle { white-space: nowrap; max-width: none; } }

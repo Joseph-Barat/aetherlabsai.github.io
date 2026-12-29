@@ -3054,7 +3054,7 @@
                     className: r.default.featureText,
                     children: [(0,
                     t.jsx)("p", {
-                        className: `xxl ${r.default.featureValue}`,
+                        className: `xxl ${r.default.featureValue}${/ /.test(v.value) ? " ae-longValue" : ""}`,
                         children: v.value
                     }), (0,
                     t.jsx)("p", {
@@ -6123,7 +6123,7 @@ void main(){
         blue: { angle: 244, color: rgb('#0057E9'), shadowY: 2, blur: 15.3 }
     };
     var ogl, renderer, gl, program, mesh, canvas, loading;
-    var active = null, readBands = null, raf = null, last = 0, time = 0, smooth = [0, 0, 0, 0], tex = {};
+    var active = null, readBands = null, raf = null, last = 0, time = 0, smooth = [0, 0, 0, 0], tex = {}, energy = 0, shown = null;
     function load() {
         // the animation is optional: audio works without it
         return loading || (loading = import('https://cdn.jsdelivr.net/npm/ogl@1.0.11/src/index.js').then(function (m) {
@@ -6160,19 +6160,21 @@ void main(){
     function look(e) {
         var u = program.uniforms;
         u.uUseTexture.value = e ? 1 : 0;
-        u.uSaturation.value = e ? 1.35 : 1;
-        u.uContrast.value = e ? 0.10 : 0;
-        u.uExposure.value = e ? 0.02 : 0;
         if (e) { u.uTexture.value = e.tex; u.uTextureResolution.value = [e.w, e.h]; }
     }
     function tick(now) {
         if (!active) { raf = null; return; }
-        time += Math.min((now - last) / 1000, 0.05) * 1.4; last = now;
+        // at rest 30 frames a second are plenty
+        if (!readBands && energy < 0.05 && now - last < 30) { raf = requestAnimationFrame(tick); return; }
+        // resting orbs drift slowly in their own colours; a playing one speeds up and glows a little more
+        energy += ((readBands ? 1 : 0) - energy) * 0.07;
+        time += Math.min((now - last) / 1000, 0.05) * (0.7 + 0.7 * energy); last = now;
         // no analysis available: gentle synthetic pulse
-        var raw = readBands() || [0.25 + 0.15 * Math.sin(time * 3), 0.25 + 0.15 * Math.sin(time * 2.3 + 1), 0.2 + 0.1 * Math.sin(time * 4 + 2), 0.25 + 0.1 * Math.sin(time * 2.7)];
+        var raw = !readBands ? [0.04, 0.04, 0.03, 0.02] : readBands() || [0.25 + 0.15 * Math.sin(time * 3), 0.25 + 0.15 * Math.sin(time * 2.3 + 1), 0.2 + 0.1 * Math.sin(time * 4 + 2), 0.25 + 0.1 * Math.sin(time * 2.7)];
         smooth = smooth.map(function (v, i) { var t = Math.min(raw[i] * 3, 1); return v + (t - v) * (t > v ? 0.55 : 0.08); });
         var u = program.uniforms;
         u.uTime.value = time;
+        u.uSaturation.value = 1 + 0.2 * energy; u.uContrast.value = 0.06 * energy;
         u.uAudioAverage.value = u.uAudioAverageInput.value = u.uCumulativeAudio.value = smooth;
         renderer.render({ scene: mesh });
         raf = requestAnimationFrame(tick);
@@ -6182,23 +6184,28 @@ void main(){
         levels: function () { return smooth; },
         attach: function (host, url, colorKey, bands) {
             if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-            active = host; readBands = bands;
+            readBands = bands || null;          // no bands: at rest
+            if (active === host) return;
+            active = host;
             load().then(function () {
                 if (!ogl || active !== host) return;
-                var c = COLORS[colorKey] || COLORS.lightblue, u = program.uniforms, size = host.offsetWidth || 132;
-                look(null);
-                loadTex(url, function (e) { if (active === host) look(e); });
-                renderer.setSize(size, size);
-                u.uColor.value = c.color; u.uGradAngle.value = c.angle * Math.PI / 180;
-                u.uShadowY.value = c.shadowY; u.uShadowBlur.value = c.blur;
-                canvas.classList.remove('is-on');
-                host.insertBefore(canvas, host.querySelector('.ae-orbPlay'));
-                requestAnimationFrame(function () { requestAnimationFrame(function () { if (active === host) canvas.classList.add('is-on'); }); });
-                if (raf === null) { last = performance.now(); raf = requestAnimationFrame(tick); }
+                loadTex(url, function (e) {
+                    if (active !== host) return;
+                    var c = COLORS[colorKey] || COLORS.lightblue, u = program.uniforms, size = host.offsetWidth || 132;
+                    var same = shown === url && canvas.classList.contains('is-on');   // same agent, next copy of the slide: no fade
+                    shown = url; look(e);
+                    renderer.setSize(size, size);
+                    u.uColor.value = c.color; u.uGradAngle.value = c.angle * Math.PI / 180;
+                    u.uShadowY.value = c.shadowY; u.uShadowBlur.value = c.blur;
+                    if (!same) canvas.classList.remove('is-on');
+                    host.insertBefore(canvas, host.querySelector('.ae-orbPlay'));
+                    if (!same) requestAnimationFrame(function () { requestAnimationFrame(function () { if (active === host) canvas.classList.add('is-on'); }); });
+                    if (raf === null) { last = performance.now(); raf = requestAnimationFrame(tick); }
+                });
             });
         },
         detach: function () {
-            active = null; smooth = [0, 0, 0, 0];
+            active = null; readBands = null; shown = null; smooth = [0, 0, 0, 0];
             if (!canvas) return;
             canvas.classList.remove('is-on');
             setTimeout(function () { if (!active && canvas.parentNode) canvas.parentNode.removeChild(canvas); }, 400);
@@ -6208,14 +6215,13 @@ void main(){
 
 /* AetherLabs hero test: voice agent card (built after React hydrates the hero) */
 (function () {
-    var CDN = 'https://cdn.prod.website-files.com/6a6cb4e31795961c857ef02c/';
     var AUDIO = 'https://aetherlabsai.com/';
     var CATS = ['Trades', 'Sales', 'Multilingual'];
     var AGENTS = [
-        { name: 'Marble Installation', cat: 0, orb: '6b0b17b57187a6a92bb22634_orb-marble', audio: 'marble-audio-2.mp3', color: 'lightblue' },
-        { name: 'Electrical', cat: 0, orb: '6b0b17b4bc29a60cea38c27b_orb-electrical', audio: 'electrical.mp3', color: 'blue' },
-        { name: 'Sales', cat: 1, orb: '6b0b17b4bc29a60cea38c27e_orb-sales', audio: 'sales-ava.mp3', color: 'red' },
-        { name: 'Multilingual', cat: 2, orb: '6b0b17b52b92370e49ec681f_orb-mulitling', audio: 'kiril.mp3', color: 'yellow' }
+        { name: 'Marble Installation', cat: 0, orb: '/upd/images/orbs/marble-original.webp', audio: 'marble-audio-2.mp3', color: 'lightblue', still: true },
+        { name: 'Electrical', cat: 0, orb: '/upd/images/orbs/electrical.webp', audio: 'electrical.mp3', color: 'blue' },
+        { name: 'Sales', cat: 1, orb: '/upd/images/orbs/sales.webp', audio: 'sales-ava.mp3', color: 'red' },
+        { name: 'Multilingual', cat: 2, orb: '/upd/images/orbs/multilingual-orange.webp', audio: 'kiril.mp3', color: 'yellow' }
     ];
     var N = AGENTS.length;
     var PLAY = '<svg class="ae-play" viewBox="0 0 16 16" fill="currentColor"><path d="M5.6 4.4v7.2L11.6 8z" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/></svg>' +
@@ -6253,7 +6259,7 @@ void main(){
                 var li = mk('li', 'fPWskW_slide fPWskW_slideInactive', { 'aria-hidden': 'true' });
                 var fig = mk('figure', 'fPWskW_logoWrap');
                 var orb = mk('button', 'ae-orb', { type: 'button', 'aria-label': 'Play the ' + a.name + ' agent' });
-                var img = mk('img', '', { alt: '', draggable: 'false', src: CDN + a.orb + '-p-500.webp' });
+                var img = mk('img', '', { alt: '', draggable: 'false', src: a.orb });
                 var play = mk('span', 'ae-orbPlay', { 'aria-hidden': 'true' });
                 play.innerHTML = PLAY;
                 orb.appendChild(img); orb.appendChild(play); fig.appendChild(orb); li.appendChild(fig);
@@ -6282,7 +6288,7 @@ void main(){
         host.appendChild(card);
 
         var audio, cors = true, ctx = null, analyser, gain, freq, fade = 0;
-        var playing = null, idx = 2 * N;
+        var playing = null, idx = 2 * N, ready = false;
         function makeAudio() {
             audio = new Audio();
             if (cors) audio.crossOrigin = 'anonymous';
@@ -6319,7 +6325,14 @@ void main(){
             if (!orb) return;
             orb.classList.remove('is-playing');
             orb.setAttribute('aria-label', 'Play the ' + AGENTS[orb.parentNode.parentNode._agent].name + ' agent');
-            window.__aeOrb.detach();
+            rest();
+        }
+        // the agent in the middle keeps moving gently while nothing plays; nothing is drawn once the card is out of view
+        function rest() {
+            if (!ready || playing) return;
+            var li = slides[idx], a = AGENTS[li._agent], box = card.getBoundingClientRect();
+            if (a.still || fade >= 1 || box.bottom < 0 || box.top > window.innerHeight) window.__aeOrb.detach();   // still: only moves while its call plays
+            else window.__aeOrb.attach(li._orb, a.orb, a.color, null);
         }
         function toggle(li) {
             var orb = li._orb, a = AGENTS[li._agent];
@@ -6328,7 +6341,7 @@ void main(){
             playing = orb;
             orb.classList.add('is-playing');
             orb.setAttribute('aria-label', 'Pause the ' + a.name + ' agent');
-            window.__aeOrb.attach(orb, CDN + a.orb + '-p-500.webp', a.color, bands);
+            window.__aeOrb.attach(orb, a.orb, a.color, bands);
             start(orb, AUDIO + a.audio);
         }
         function start(orb, url) {
@@ -6343,7 +6356,8 @@ void main(){
         }
         makeAudio();
         (window.requestIdleCallback || function (f) { setTimeout(f, 1500); })(function () {
-            window.__aeOrb.preload(AGENTS.map(function (a) { return CDN + a.orb + '-p-500.webp'; }));
+            window.__aeOrb.preload(AGENTS.map(function (a) { return a.orb; }));
+            ready = true; rest();
         });
 
         // leave with the hero text: desktop reads the hero's own progress, phones start later because the card sits lower
@@ -6362,7 +6376,7 @@ void main(){
             if (playing) {
                 setVolume();
                 if (fade >= 1 || card.getBoundingClientRect().bottom < 0) stop();
-            }
+            } else rest();
         }
         function queueFade() {
             // two frames, so the hero has written its progress for this scroll position first
@@ -6414,6 +6428,7 @@ void main(){
                 b.tabIndex = on ? 0 : -1;
             });
             magnet(a.cat);
+            rest();
         }
         function go(i) {
             if (i === idx) return;
@@ -6940,3 +6955,11 @@ void main(){
     })(0);
 })();
 /*AE-DASH-END*/
+
+/* cookie notice: added once React has taken over the page */
+(function wait(t) {
+    var f = document.querySelector('footer');
+    if (f && Object.keys(f).some(function (k) { return k.indexOf('__react') === 0; })) {
+        var s = document.createElement('script'); s.src = '/upd/js/cookie-notice.js'; document.body.appendChild(s);
+    } else if (t < 1200) setTimeout(function () { wait(t + 1); }, 50);
+})(0);

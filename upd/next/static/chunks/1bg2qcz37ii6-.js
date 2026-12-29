@@ -109,7 +109,7 @@
         n?.start(),
         n?.resize()
     }
-    e.s(["SectionCookieBannerClient", 0, function({hiddenPaths: e=[], ...i}) {
+    e.s(["SectionCookieBannerClient", 0, function({hiddenPaths: e=[], ...i}) { return null; /* AetherLabs: visitors are not asked to agree to terms on arrival */
         let o = (0,
         r.usePathname)()
           , l = !!o && e.includes(o)
