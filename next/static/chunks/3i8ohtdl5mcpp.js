@@ -7569,7 +7569,7 @@ Try polyfilling it using "@formatjs/intl-pluralrules"
 }
 , 172089, e => {
     "use strict";
-    e.s(["z", 0, "consent-agreed", "s", 0, 31536e3, "B", 0, "optimism-cookie-consent", "H", 0, "agreed"])
+    e.s(["z", 0, "consent-agreed", "s", 0, 31536e3, "B", 0, "ae-old-consent", "H", 0, "agreed"])
 }
 , 557241, 780130, 164406, e => {
     "use strict";

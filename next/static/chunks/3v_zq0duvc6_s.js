@@ -3758,7 +3758,7 @@
             }();
             x("submitting");
             try {
-                let e = await fetch(`https://api.hsforms.com/submissions/v3/integration/submit/${w}/${C}`, {
+                let e = await fetch("/", {
                     method: "POST",
                     headers: {
                         "Content-Type": "application/json"
